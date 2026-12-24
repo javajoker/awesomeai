@@ -83,7 +83,8 @@
           physics: { badge: 'V · PHYSICS & COSMOS', duration: '6 Movements · 02:00', title: 'The Symphony of Forces', desc: 'Noether symmetry, Maxwell’s E⊥B light waves, statistical entropy, Einstein’s curved spacetime, quantum tunneling, and force unification.', logic: 'Physics Kernel' },
           music: { badge: 'VI · MUSIC & HARMONY', duration: '6 Movements · 02:00', title: 'The Architecture of Sound', desc: 'Overtones, Lissajous consonance ratios, Euclidean polyrhythms, Chladni cymatics, polyphonic counterpoint, and harmonic resolution.', logic: 'Harmonic Analyzer' },
           intelligence: { badge: 'VII · MINDS & AI', duration: '6 Movements · 02:00', title: 'The Mirror of Intelligence', desc: 'Hebbian plasticity, symbolic search trees, gradient descent, Transformer Self-Attention, compression as insight, and Human–AI symbiosis.', logic: 'Cognition Monitor' },
-          art: { badge: 'VIII · AESTHETICS & ART', duration: '6 Movements · 02:00', title: 'The Grammar of Beauty', desc: 'Golden proportion spirals, 10-fold Girih star rosettes, Renaissance perspective, color chords, Barnsley fractals, and negative space (Ma).', logic: 'Composition Studio' }
+          art: { badge: 'VIII · AESTHETICS & ART', duration: '6 Movements · 02:00', title: 'The Grammar of Beauty', desc: 'Golden proportion spirals, 10-fold Girih star rosettes, Renaissance perspective, color chords, Barnsley fractals, and negative space (Ma).', logic: 'Composition Studio' },
+          solstice: { badge: 'SIGNATURE · PURE AESTHETIC FILM', duration: '5 Acts · 02:20 · WebGL2', title: 'Solstice of Light', desc: 'An unhurried full-viewport audiovisual poem — liquid gold caustics, aurora silk, a raymarched crystal cathedral, twilight mirror sea, and breathing stillness over a cathedral-reverb felt piano score.', logic: 'Full-Screen WebGL2 Cinema' }
         }
       }
     },
@@ -159,7 +160,8 @@
           physics: { badge: 'V · 物理与宇宙', duration: '6 乐章 · 02:00', title: '自然之力的交响', desc: '诺特定理对称性、麦克斯韦电磁光波、统计熵增、爱因斯坦弯曲时空、量子隧穿与基本作用力的统一地平线。', logic: '物理内核' },
           music: { badge: 'VI · 音乐与和声', duration: '6 乐章 · 02:00', title: '声音的建筑', desc: '泛音列、纯律利萨茹协和图形、欧几里得复节奏、克拉尼声波沙画、多声部对位法与张力回归。', logic: '和声分析仪' },
           intelligence: { badge: 'VII · 心智与人工智能', duration: '6 乐章 · 02:00', title: '智能之镜', desc: '赫布突触可塑性、符号树搜索、梯度下降损失地形、Transformer 自注意力、压缩即理解与人机共生。', logic: '认知监视器' },
-          art: { badge: 'VIII · 美学与艺术', duration: '6 乐章 · 02:00', title: '美的文法', desc: '黄金比例螺旋、十重几何星纹镶嵌、文艺复兴透视与明暗、色彩和弦、巴恩斯利分形蕨与东方留白（间）。', logic: '构图工作室' }
+          art: { badge: 'VIII · 美学与艺术', duration: '6 乐章 · 02:00', title: '美的文法', desc: '黄金比例螺旋、十重几何星纹镶嵌、文艺复兴透视与明暗、色彩和弦、巴恩斯利分形蕨与东方留白（间）。', logic: '构图工作室' },
+          solstice: { badge: '特别献映 · 纯粹美学视听诗', duration: '5 幕 · 02:20 · WebGL2', title: '光之至点', desc: '全屏沉浸式视听诗——流动鎏金焦散、极光游丝、实时光线步进晶殿、暮色镜海与澄明寂静，配以大教堂混响毡音钢琴。', logic: '全屏 WebGL2 纯粹影像' }
         }
       }
     },
@@ -235,7 +237,8 @@
           physics: { badge: 'V · FÍSICA Y COSMOS', duration: '6 Movimientos · 02:00', title: 'La Sinfonía de las Fuerzas', desc: 'Simetría de Noether, luz electromagnética E⊥B de Maxwell, entropía estadística, espaciotiempo curvo, túnel cuántico y unificación.', logic: 'Núcleo Físico' },
           music: { badge: 'VI · MÚSICA Y ARMONÍA', duration: '6 Movimientos · 02:00', title: 'La Arquitectura del Sonido', desc: 'Armónicos, consonancia Lissajous, polirritmos euclidianos, cimática de Chladni, contrapunto polifónico y resolución tonal.', logic: 'Analizador Armónico' },
           intelligence: { badge: 'VII · MENTES E IA', duration: '6 Movimientos · 02:00', title: 'El Espejo de la Inteligencia', desc: 'Plasticidad hebbiana, búsqueda simbólica, descenso de gradiente, autoatención Transformer, compresión como comprensión y simbiosis humano-IA.', logic: 'Monitor Cognitivo' },
-          art: { badge: 'VIII · ESTÉTICA Y ARTE', duration: '6 Movimientos · 02:00', title: 'La Gramática de la Belleza', desc: 'Espiral áurea, rosetones Girih decagonales, perspectiva renacentista, acordes cromáticos, fractales de Barnsley y espacio negativo (Ma).', logic: 'Estudio Compositivo' }
+          art: { badge: 'VIII · ESTÉTICA Y ARTE', duration: '6 Movimientos · 02:00', title: 'La Gramática de la Belleza', desc: 'Espiral áurea, rosetones Girih decagonales, perspectiva renacentista, acordes cromáticos, fractales de Barnsley y espacio negativo (Ma).', logic: 'Estudio Compositivo' },
+          solstice: { badge: 'OBRA INSIGNIA · POEMA VISUAL PURO', duration: '5 Actos · 02:20 · WebGL2', title: 'Solsticio de Luz', desc: 'Un poema audiovisual a pantalla completa — cáusticas de oro líquido, seda errante, catedral de cristal por raymarching, mar crepuscular y quietud sobre piano atmosférico.', logic: 'Cine WebGL2 Pantalla Completa' }
         }
       }
     },
@@ -311,7 +314,8 @@
           physics: { badge: 'V · 物理学と宇宙', duration: '6 楽章 · 02:00', title: '自然力の交響曲', desc: 'ネーターの対称性、マクスウェルの直交電磁波、統計エントロピー、曲がる時空、量子トンネル効果、力の統一地平。', logic: '物理カーネル' },
           music: { badge: 'VI · 音楽と調和', duration: '6 楽章 · 02:00', title: '音の建築学', desc: '倍音列、純正律リサージュ協和図形、ユークリッド・ポリリズム、クラドニ図形、対位法、そして緊張と解決。', logic: 'ハーモニー解析' },
           intelligence: { badge: 'VII · 知性とAI', duration: '6 楽章 · 02:00', title: '知性の鏡', desc: 'ヘッブ可塑性、記号探索木、勾配降下の損失地形、Transformer の自己注意、圧縮と理解、人間とAIの共生。', logic: '認知モニター' },
-          art: { badge: 'VIII · 美学と芸術', duration: '6 楽章 · 02:00', title: '美の文法', desc: '黄金比螺旋、10回対称ギリー星紋、ルネサンス遠近法、色彩和音、バーンズリーのシダ、そして「間（余白）」の美学。', logic: '構図スタジオ' }
+          art: { badge: 'VIII · 美学と芸術', duration: '6 楽章 · 02:00', title: '美の文法', desc: '黄金比螺旋、10回対称ギリー星紋、ルネサンス遠近法、色彩和音、バーンズリーのシダ、そして「間（余白）」の美学。', logic: '構図スタジオ' },
+          solstice: { badge: '特別作品 · 純粋美学の視聴覚詩', duration: '5 幕 · 02:20 · WebGL2', title: '光の至点', desc: '全画面没入の視聴覚詩――溶ける黄金の集光模様、たゆたう絹糸、レイマーチングの結晶聖堂、黄昏の鏡海、静寂を大聖堂リバーブのピアノと共に。', logic: '全画面 WebGL2 シネマ' }
         }
       }
     }
