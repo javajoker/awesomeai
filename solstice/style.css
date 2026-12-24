@@ -192,15 +192,18 @@
   .whisper-text {
     margin: 0;
     max-inline-size: 46ch;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, rgb(6 6 12 / 0.44), transparent 76%);
     text-align: center;
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 400;
-    font-size: clamp(1.02rem, 1.9vw, 1.38rem);
+    font-size: clamp(1.04rem, 1.9vw, 1.4rem);
     letter-spacing: 0.025em;
     line-height: 1.55;
-    color: rgb(250 245 235 / 0.92);
-    text-shadow: 0 2px 24px rgb(0 0 0 / 0.92), 0 0 40px rgb(245 210 140 / 0.22);
+    color: #fffbf2;
+    text-shadow: 0 2px 16px rgb(0 0 0 / 0.95), 0 0 32px rgb(0 0 0 / 0.85), 0 0 24px rgb(245 210 140 / 0.25);
     text-wrap: balance;
     transition: opacity 600ms ease;
   }
