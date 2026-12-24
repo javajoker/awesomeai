@@ -1,0 +1,136 @@
+/* The page is a sheet of paper. Everything on it is ink, or more paper. */
+:root {
+  color-scheme: light;
+  --paper: #f4f0e7;
+  --ink: #17141f;
+  --soft: #6d6675;
+  --red: #c93a22;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+:root:lang(zh) { --serif: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif CJK SC", serif; }
+:root:lang(ja) { --serif: "Klee", "Klee One", "YuKyokasho Yoko", "YuKyokasho", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--serif); overscroll-behavior: none; }
+button, select, input, output { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+p, h1 { margin: 0; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#stage { position: fixed; inset: 0; user-select: none; -webkit-user-select: none; }
+#film { display: block; width: 100%; height: 100%; object-fit: contain; touch-action: manipulation; }
+#stage[data-state="closer"] #film { cursor: grab; touch-action: none; }
+#stage[data-state="closer"].holding #film { cursor: grabbing; }
+#stage.quiet[data-state="playing"] { cursor: none; }
+
+/* ---- cover ---- */
+#cover {
+  position: absolute; inset: 0; display: grid; justify-items: center;
+  grid-template: minmax(0, 1fr) auto minmax(0, 1fr) / 100%; pointer-events: none; text-align: center;
+  transition: opacity .7s ease, visibility 0s .7s;
+}
+#stage:not([data-state="cover"]) #cover { opacity: 0; visibility: hidden; }
+#title {
+  grid-row: 1; align-self: end; padding: 0 1.25rem clamp(2.6rem, 9vh, 5.4rem);
+  font-size: clamp(2rem, 1rem + 4.2vmin, 4.3rem); font-weight: 400; line-height: 1.12; letter-spacing: -.012em; text-wrap: balance;
+}
+:root:lang(zh) #title, :root:lang(ja) #title { letter-spacing: .04em; }
+/* The dot itself is printed on the canvas, in the exact middle. This is only the place to press. */
+#dot { grid-row: 2; position: relative; width: 5.5rem; height: 5.5rem; border-radius: 50%; pointer-events: auto; }
+#dot::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  border: 1.5px solid var(--ink); opacity: 0; transform: scale(.7); animation: ripple 3.4s 1.2s ease-out infinite;
+}
+#dot:hover::before { animation-duration: 1.7s; }
+@keyframes ripple { 0% { opacity: 0; transform: scale(.55); } 14% { opacity: .75; } 70%, 100% { opacity: 0; transform: scale(3.1); } }
+#begin { position: absolute; top: 100%; left: 50%; width: max-content; max-width: 80vw; transform: translate(-50%, -.35rem); font-size: 1.08rem; }
+#credits { grid-row: 3; align-self: end; padding-bottom: max(2.1rem, env(safe-area-inset-bottom)); font-size: 1.08rem; line-height: 1.6; }
+#facts { font-size: .95rem; color: var(--soft); }
+
+#home {
+  position: absolute; top: max(1.3rem, env(safe-area-inset-top)); left: max(1.6rem, env(safe-area-inset-left)); padding: .3rem .1rem;
+  color: var(--ink); font-size: 1.05rem; text-decoration: none; border-bottom: 1.5px solid transparent;
+  transition: opacity .4s ease, border-color .2s ease;
+}
+#home:hover { border-color: currentColor; }
+#stage:not([data-state="cover"]) #home { opacity: 0; pointer-events: none; }
+#stage:not([data-state="cover"]) #home:focus-visible { opacity: 1; pointer-events: auto; background: var(--paper); }
+
+/* ---- a strip of paper to hold the controls ---- */
+#strip {
+  position: absolute; left: 50%; bottom: max(1.2rem, env(safe-area-inset-bottom)); width: min(58rem, calc(100vw - 2rem)); transform: translateX(-50%);
+  filter: drop-shadow(0 2px 1px rgb(23 20 31 / .28)) drop-shadow(0 7px 12px rgb(23 20 31 / .22));
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1), visibility 0s;
+}
+#stage.quiet:not([data-state="paused"], [data-state="cover"]) #strip {
+  opacity: 0; visibility: hidden; transform: translate(-50%, 1.1rem); transition: opacity .35s ease, transform .45s ease, visibility 0s .45s;
+}
+#stage.quiet #strip:focus-within { opacity: 1; visibility: visible; transform: translateX(-50%); }
+.paper {
+  display: flex; align-items: center; gap: .35rem; padding: .5rem .8rem .55rem .7rem; background: var(--paper);
+  clip-path: polygon(.2% 7%, 34% 2%, 71% 5%, 99.7% 0, 100% 95%, 62% 100%, 21% 96%, 0 99%);
+}
+.ink { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; transition: background-color .15s ease; }
+.ink:hover { background: rgb(23 20 31 / .08); }
+.ink svg { width: 1.6rem; height: 1.6rem; fill: currentColor; }
+#play .when-playing, #stage[data-state="playing"] #play .when-paused, #stage[data-state="saving"] #play .when-paused { display: none; }
+#stage[data-state="playing"] #play .when-playing, #stage[data-state="saving"] #play .when-playing { display: inline; }
+#mute .when-muted, #mute[aria-pressed="true"] .when-loud { display: none; }
+#mute[aria-pressed="true"] .when-muted { display: inline; }
+#save[aria-pressed="true"] { color: var(--red); }
+
+#line { position: relative; flex: 1; min-width: 5rem; height: 2.75rem; margin: 0 .4rem; }
+#thread { position: absolute; inset: 0; margin: auto 0; width: 100%; height: 30px; overflow: visible; }
+#thread path { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#thread .ahead { stroke-width: 1.2; opacity: .36; }
+#thread .drawn { clip-path: view-box inset(-9px calc(100% - var(--at, 0%)) -9px -4px); }
+#seek { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#line:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+#clock { flex: none; min-width: 3.1em; text-align: right; font-size: .98rem; font-variant-numeric: tabular-nums; }
+#lang { height: 2.75rem; padding: 0 .4rem; border: 0; border-radius: 4px; background: transparent; font-size: .98rem; cursor: pointer; }
+#lang:hover { background: rgb(23 20 31 / .08); }
+
+/* On the cover the language is the one control worth having out. */
+#stage[data-state="cover"] #strip { opacity: 1; visibility: visible; left: auto; right: max(1.2rem, env(safe-area-inset-right)); bottom: auto; top: max(1rem, env(safe-area-inset-top)); width: auto; transform: none; filter: none; }
+#stage[data-state="cover"] .paper { padding: 0; background: none; clip-path: none; }
+#stage[data-state="cover"] .paper > :not(#lang) { display: none; }
+
+/* ---- afterwards ---- */
+#after {
+  position: absolute; top: max(1.3rem, env(safe-area-inset-top)); left: max(1.6rem, env(safe-area-inset-left)); display: flex; gap: .7rem;
+  opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s .8s;
+}
+#stage[data-state="ended"] #after, #stage[data-state="closer"] #after { opacity: 1; visibility: visible; transition: opacity .8s ease; }
+.tag {
+  min-height: 2.75rem; padding: .5rem 1.15rem .55rem; background: var(--paper); font-size: 1.05rem;
+  clip-path: polygon(1% 6%, 98.6% 0, 100% 93%, 0 100%); transition: background-color .15s ease, color .15s ease;
+}
+.tag:hover { background: #fffdf7; }
+.tag[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.tag:focus-visible { outline-offset: -5px; }
+
+#note {
+  position: absolute; left: 50%; bottom: calc(max(1.2rem, env(safe-area-inset-bottom)) + 5rem); transform: translateX(-50%); width: max-content; max-width: min(34rem, calc(100vw - 2.5rem));
+  padding: .55rem 1.1rem .6rem; background: var(--paper); font-size: 1rem; text-align: center; opacity: 0; transition: opacity .4s ease; pointer-events: none;
+  clip-path: polygon(.6% 5%, 99.2% 0, 100% 94%, 0 100%);
+}
+#note.on { opacity: 1; }
+#stage.no-gl #note { bottom: 38%; opacity: 1; }
+#stage.no-gl #dot { visibility: hidden; }
+
+@media (max-width: 720px) {
+  .paper { flex-wrap: wrap; justify-content: space-between; padding: .55rem .7rem .6rem; clip-path: polygon(.4% 3%, 99.4% 0, 100% 97%, 0 100%); }
+  #line { order: -1; flex: 1 0 100%; margin: 0 .3rem .1rem; }
+  #clock { text-align: left; }
+}
+@media (max-width: 480px) { #save { display: none; } }
+@media (max-height: 520px) {
+  #title { padding-bottom: 1.4rem; }
+  #credits { padding-bottom: .8rem; line-height: 1.35; }
+  #dot { width: 4.4rem; height: 4.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition-duration: .01s !important; }
+  #dot::before { opacity: .55; transform: scale(1.5); }
+}

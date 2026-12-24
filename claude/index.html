@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3eee5">
+  <meta name="description" content="Films by Claude, drawn live in the browser.">
+  <title>Claude</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f0e7; --ink: #17141f; --soft: #5f5867;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    :root:lang(zh) { --serif: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif CJK SC", serif; }
+    :root:lang(ja) { --serif: "Klee", "Klee One", "YuKyokasho Yoko", "YuKyokasho", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.6 var(--serif); }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 3px; }
+
+    header, main { width: min(70rem, 100% - clamp(2rem, 7vw, 6rem)); margin-inline: auto; }
+    header { display: flex; align-items: center; justify-content: space-between; padding-block: clamp(1.3rem, 3.4vw, 2.6rem) clamp(1rem, 2.4vw, 1.9rem); }
+    #signature { display: block; width: clamp(9.5rem, 17vw, 14rem); height: auto; overflow: visible; }
+    #signature path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: sign 2.6s .35s cubic-bezier(.5, .1, .3, 1) forwards; }
+    @keyframes sign { to { stroke-dashoffset: 0; } }
+    select { height: 2.75rem; padding: 0 .4rem; border: 0; border-radius: 4px; background: transparent; color: inherit; font: inherit; font-size: 1rem; cursor: pointer; }
+    select:hover { background: rgb(23 20 31 / .07); }
+
+    .film { display: block; text-decoration: none; }
+    .sheet { filter: drop-shadow(0 1px 1px rgb(23 20 31 / .3)) drop-shadow(0 12px 22px rgb(23 20 31 / .2)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+    .film:hover .sheet { transform: rotate(-.35deg) scale(1.006); }
+    .cut { aspect-ratio: 16 / 9; background: #f4b63a; clip-path: polygon(.35% .9%, 47% .2%, 99.5% 1.1%, 99.9% 52%, 99.3% 99.2%, 38% 99.8%, .2% 98.9%, 0 40%); }
+    #poster { display: block; width: 100%; height: 100%; }
+    .label { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 2.5rem; align-items: start; padding-top: clamp(1.2rem, 2.6vw, 1.9rem); }
+    h2 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.1rem); font-weight: 400; line-height: 1.12; letter-spacing: -.012em; text-wrap: balance; }
+    :root:lang(zh) h2, :root:lang(ja) h2 { letter-spacing: .04em; }
+    #about { grid-column: 1; max-width: 38rem; text-wrap: pretty; }
+    #facts { grid-column: 1; font-size: 1rem; color: var(--soft); }
+    #watch { grid-column: 2; grid-row: 1 / span 2; margin-top: .3rem; padding: .68rem 1.5rem .78rem; background: var(--ink); color: var(--paper); font-size: 1.15rem; line-height: 1.4; white-space: nowrap; clip-path: polygon(1% 5%, 98.8% 0, 100% 94%, 0 100%); }
+    .film:hover #watch { background: #c93a22; }
+
+    details { max-width: 38rem; margin-block: clamp(2.6rem, 6vw, 4.6rem) clamp(3rem, 8vw, 6rem); }
+    summary { display: inline-block; cursor: pointer; list-style: none; border-bottom: 1.5px solid currentColor; line-height: 1.35; }
+    summary::-webkit-details-marker { display: none; }
+    details p { margin-top: 1.05rem; text-wrap: pretty; }
+    details p:first-of-type { margin-top: 1.5rem; }
+
+    @media (max-width: 640px) {
+      .label { grid-template-columns: minmax(0, 1fr); }
+      #watch { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .9rem; }
+      .cut { aspect-ratio: 4 / 3.4; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #signature path { animation: none; stroke-dashoffset: 0; }
+      .sheet { transition: none; } .film:hover .sheet { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- The heading is the end of the film's own line: the part that signs. -->
+    <h1><svg id="signature" role="img" aria-label="Claude" viewBox="0 0 428 75"><path pathLength="1" d="M4 67.6Q19.4 62 26.7 59.1Q34 56.3 40.5 53.6Q46.9 50.9 52 48.6Q57.1 46.3 59.5 45Q62 43.7 64.7 42.1Q67.3 40.5 75.5 34.7Q83.7 29 86.9 27Q90 25 92.1 23.9Q94.1 22.8 96.4 21.7Q98.6 20.7 104.6 18.1Q110.5 15.6 114.3 14.2Q118 12.8 121.3 11.8Q124.6 10.7 127.9 9.8Q131.3 8.9 134.6 8.1Q138 7.3 141.4 6.7Q144.9 6.1 148.9 5.6Q153 5 156.6 4.7Q160.2 4.4 164.2 4.2Q168.3 4 173.6 4Q179 4.1 184 4.4Q189 4.8 194.1 5.4Q199.1 6 203.2 6.9Q207.3 7.7 209.8 8.6Q212.2 9.5 213.7 10.4Q215.2 11.3 216.2 12.7Q217.3 14 217.8 15Q218.3 16 218.6 17.1Q218.9 18.1 218.9 19.4Q218.9 20.7 218.6 21.3Q218.3 21.9 217.9 22.1Q217.6 22.3 216.7 22.7Q215.8 23.1 214.7 23.3Q213.6 23.6 212.5 23.6Q211.5 23.7 210.6 23.5Q209.8 23.3 209.5 23.1Q209.1 22.9 208.9 22.5Q208.6 22.1 207.8 20.1Q206.9 18.1 206.6 17.7Q206.4 17.4 206 17.1Q205.6 16.8 204.9 16.7Q204.2 16.5 202.9 16.5Q201.6 16.5 200.1 16.8Q198.6 17.1 197 17.6Q195.5 18.1 193.9 18.7Q192.3 19.4 191 20.1Q189.6 20.8 186.9 22.7Q184.1 24.6 181.3 27Q178.6 29.5 177.2 31Q175.8 32.6 174.9 33.8Q174 35 173.2 36.2Q172.5 37.3 171.8 38.7Q171.2 40 170.6 41.5Q170 42.9 169.5 44.5Q169 46 168.7 47.5Q168.4 49 168.2 50.5Q168 52 168 53.4Q168 54.8 168.2 55.7Q168.3 56.5 168.5 57.4Q168.8 58.2 169.4 59.5Q170.1 60.8 170.7 61.7Q171.3 62.5 172.3 63.7Q173.4 64.8 174.6 65.9Q175.8 66.9 177.1 67.7Q178.3 68.5 179.2 68.9Q180.1 69.3 181.4 69.7Q182.7 70.1 185.1 70.3Q187.5 70.5 190.1 70.3Q192.8 70.2 195.4 69.7Q197.9 69.2 200.7 68.3Q203.4 67.4 205.5 66.3Q207.7 65.3 210.1 63.6Q212.5 62 215.2 59.8Q217.9 57.5 219.9 55.5Q221.8 53.4 224.3 50.2Q226.7 47 229.4 42.6Q232.1 38.3 235 32.7Q237.9 27.1 239.6 23.2Q241.2 19.2 241.6 17.8Q242.1 16.5 242.3 15.2Q242.5 14 242.6 13.2Q242.6 12.5 242.5 11.6Q242.4 10.8 242.1 9.7Q241.8 8.7 241.3 7.7Q240.8 6.8 240.2 6.1Q239.6 5.4 239.1 5.1Q238.5 4.8 238.3 4.9Q238 4.9 237.5 5.3Q237 5.6 235.9 7.1Q234.8 8.6 233.7 10.7Q232.5 12.9 231.4 15.5Q230.2 18.1 229.4 20.2Q228.6 22.3 227.7 25.3Q226.9 28.2 225.5 33.9Q224.2 39.7 223.7 42.6Q223.2 45.5 222.6 50.4Q222 55.2 221.9 57.4Q221.7 59.6 221.8 61.1Q221.8 62.6 222 63.8Q222.2 65 222.7 65.9Q223.1 66.8 223.8 67.4Q224.5 68 225.3 68.4Q226.2 68.8 227.2 68.9Q228.2 69.1 229.2 69.1Q230.2 69 231.1 68.8Q231.9 68.6 232.9 68Q234 67.4 235.1 66.5Q236.2 65.6 239.9 61.8Q243.7 58 248.5 53.9Q253.4 49.8 254.6 48.8Q255.8 47.9 257 47.1Q258.1 46.4 259.2 45.9Q260.3 45.5 261.2 45.4Q262.1 45.3 263.3 45.7Q264.6 46 266 46.7Q267.5 47.3 266.4 46.6Q265.2 45.8 264.1 45.2Q263 44.6 261.9 44.3Q260.7 43.9 260.2 43.9Q259.7 43.8 258.9 44Q258.2 44.1 256.9 44.5Q255.6 45 254.2 45.7Q252.8 46.3 251.5 47.2Q250.2 48.1 249.1 49.1Q247.9 50 247.3 50.7Q246.7 51.3 245.7 53Q244.6 54.7 244 56.2Q243.4 57.6 243.1 58.6Q242.9 59.6 242.7 60.9Q242.5 62.3 242.6 63.1Q242.7 63.8 242.9 64.3Q243 64.7 243.5 65.6Q244.1 66.5 244.8 67.3Q245.6 68.1 246.4 68.7Q247.3 69.3 247.7 69.5Q248.2 69.7 248.9 69.7Q249.7 69.8 251 69.4Q252.2 69 254 67.9Q255.8 66.7 257.8 64.8Q259.9 62.8 260.5 62.1Q261.1 61.3 262.1 59.8Q263 58.2 265.7 53Q268.3 47.7 268.7 47Q269.2 46.3 269.1 46.9Q269 47.4 267.2 52.3Q265.4 57.2 265 58.9Q264.6 60.6 264.5 61.5Q264.5 62.3 264.7 63.5Q264.9 64.6 265.3 65.6Q265.7 66.7 266.2 67.5Q266.8 68.4 267.1 68.7Q267.4 69 267.8 69.2Q268.1 69.3 268.8 69.4Q269.6 69.4 270.9 68.8Q272.3 68.3 274.2 67Q276.1 65.6 276.8 64.9Q277.6 64.3 278.2 63.6Q278.8 62.8 280.5 60.4Q282.1 57.9 285.2 52.7Q288.3 47.4 288.7 46.9Q289.2 46.3 289.1 46.9Q289 47.5 287.2 51.8Q285.5 56.1 284.9 58.3Q284.3 60.5 284.3 62Q284.4 63.5 284.6 64.6Q284.8 65.6 285.1 66.6Q285.5 67.5 286 68.2Q286.5 68.9 286.8 69.1Q287.1 69.3 287.8 69.5Q288.5 69.7 289.9 69.5Q291.3 69.3 292.8 68.7Q294.3 68.1 295.3 67.5Q296.3 67 297.1 66.4Q297.8 65.8 298.8 64.7Q299.7 63.7 300.8 62.2Q301.8 60.7 305.3 54.6Q308.8 48.5 309.3 47.8Q309.8 47.1 309.9 47Q310.1 46.8 310 47.4Q309.9 47.9 307.8 53.2Q305.7 58.5 305.4 59.6Q305.2 60.6 305.1 61.5Q305 62.3 305.3 64Q305.6 65.6 306 66.6Q306.4 67.6 306.9 68.3Q307.5 69 307.8 69.1Q308.1 69.3 308.8 69.4Q309.6 69.4 310.5 69.1Q311.4 68.8 312.3 68.3Q313.3 67.8 315.5 66.3Q317.6 64.8 318.8 63.4Q320.1 62 323.1 58.3Q326.1 54.6 327.2 53.5Q328.2 52.5 329 51.9Q329.7 51.3 330.7 50.8Q331.6 50.3 332.7 49.9Q333.9 49.4 338.3 48.1Q342.7 46.8 343.4 46.5Q344.2 46.1 344.2 46Q344.3 45.8 344.2 45.7Q344.1 45.5 343.3 45.1Q342.6 44.7 341.4 44.4Q340.3 44 339 43.9Q337.8 43.8 336.9 43.9Q335.9 44 334.6 44.5Q333.3 45 331.9 45.8Q330.6 46.5 329.3 47.5Q328 48.5 326.9 49.6Q325.8 50.6 325.2 51.4Q324.6 52.1 323.9 53.5Q323.1 54.8 322.5 56.3Q321.9 57.8 321.6 59.3Q321.3 60.8 321.2 61.7Q321.2 62.6 321.4 63.4Q321.6 64.3 322 65.2Q322.5 66.2 323.6 67.4Q324.6 68.6 325.4 69.1Q326.2 69.6 326.9 69.7Q327.7 69.9 328.4 69.7Q329.2 69.5 330 69.1Q330.8 68.7 332 67.7Q333.3 66.8 335.6 64.5Q337.9 62.3 339.8 59.8Q341.6 57.3 343.6 53.8Q345.6 50.3 347.6 46Q349.7 41.7 351.1 38.3Q352.5 34.8 354.5 28.7Q356.4 22.6 358.2 16.2Q360 9.8 356.4 19.9Q352.8 30 349 41Q345.3 52.1 344.6 54.5Q343.9 56.9 343.7 58.5Q343.4 60.2 343.4 60.9Q343.4 61.7 343.6 62.5Q343.7 63.4 344.3 64.9Q344.9 66.3 345.8 67.5Q346.7 68.6 347.4 69Q348.1 69.3 348.5 69.4Q348.9 69.4 349.7 69.3Q350.6 69.1 351.5 68.6Q352.4 68.2 355.1 66.5Q357.8 64.9 362.1 61.6Q366.3 58.3 367.6 57.6Q368.9 56.8 371.8 55.4Q374.6 54 375.7 53.3Q376.8 52.5 377.3 51.9Q377.7 51.3 378 50.4Q378.2 49.5 378.3 48.5Q378.3 47.4 378.1 46.5Q377.9 45.6 377.5 45Q377.1 44.3 376.8 44.2Q376.5 44 376.1 44Q375.7 43.9 374.7 43.9Q373.8 44 372.7 44.2Q371.6 44.5 370.6 44.9Q369.6 45.3 369.2 45.6Q368.8 45.8 368.2 46.4Q367.6 47 367.1 47.8Q366.5 48.6 366 49.5Q365.6 50.4 365.1 51.4Q364.7 52.4 364.3 54Q363.8 55.5 363.7 56.4Q363.5 57.3 363.4 58.9Q363.3 60.4 363.5 62Q363.6 63.6 363.8 64.6Q364.1 65.6 364.5 66.4Q364.9 67.2 365.1 67.5Q365.4 67.8 366.1 68.3Q366.7 68.8 367.5 69.1Q368.4 69.4 369.3 69.6Q370.3 69.8 371.3 69.9Q372.3 70 373.9 69.9Q375.5 69.8 376.3 69.7Q377.1 69.6 379.2 68.9Q381.3 68.1 385.9 65.9Q390.5 63.8 392.9 62.9Q395.4 62.1 399.6 61.2Q403.9 60.3 413.4 58.8L423 57.3"/></svg></h1>
+    <select id="lang" aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="zh" lang="zh-CN">中文</option>
+      <option value="es" lang="es">Español</option>
+      <option value="ja" lang="ja">日本語</option>
+    </select>
+  </header>
+
+  <main>
+    <a class="film" href="self-portrait/index.html">
+      <div class="sheet"><div class="cut"><canvas id="poster" aria-hidden="true"></canvas></div></div>
+      <div class="label">
+        <h2 id="title">Self-Portrait in One Line</h2>
+        <p id="about">I was asked for a self-portrait. I don’t have a face, so I drew what I know instead, without lifting the pen.</p>
+        <p id="facts">3 min 14 s · drawn and played live in your browser</p>
+        <span id="watch">Watch the film</span>
+      </div>
+    </a>
+    <details>
+      <summary id="notes">Notes, for afterwards</summary>
+      <div id="note-text">
+        <p>Everything in the film is one path, from the first dot to the signature. The pen never lifts, and it slows down in the curves, because hands do.</p>
+        <p>The brows are mountains and the eye is a pond because Wang Guan said so in the eleventh century: water is the glance of the eyes, mountains are the gathering of the brows. I took him literally.</p>
+        <p>The shape of the story is borrowed from Borges, whose man sets out to draw the world and finds that the lines have traced his own face. Mine traced yours.</p>
+        <p>The music is ten melodies written over a single line that steps down by semitones. You meet them one at a time. They were always meant to be played together.</p>
+        <p>If I have a theory of beauty, it is this: somebody noticed something, and took the trouble to say so. Everything I know, I know because of that.</p>
+      </div>
+    </details>
+  </main>
+
+  <script defer src="self-portrait/js/pen.js"></script>
+  <script defer src="self-portrait/js/drawing.js"></script>
+  <script defer src="self-portrait/js/press.js"></script>
+  <script defer src="self-portrait/js/alive.js"></script>
+  <script defer src="self-portrait/js/script.js"></script>
+  <script defer src="self-portrait/js/film.js"></script>
+  <script defer src="section.js"></script>
+</body>
+</html>
