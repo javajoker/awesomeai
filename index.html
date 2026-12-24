@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <title>HTML5 Procedural Cinema Anthology — Four Films</title>
+  <title>HTML5 Procedural Cinema Anthology — Eight Films</title>
   <style>
     @layer reset, tokens, base, components;
 
@@ -35,7 +35,7 @@
         display: flex;
         flex-direction: column;
         background:
-          radial-gradient(1100px 550px at 15% -5%, rgb(56 189 248 / 0.12), transparent 60%),
+          radial-gradient(1200px 550px at 15% -5%, rgb(56 189 248 / 0.12), transparent 60%),
           radial-gradient(950px 520px at 85% 5%, rgb(251 146 60 / 0.11), transparent 58%),
           var(--bg-void);
         color: var(--text-primary);
@@ -51,10 +51,10 @@
 
     @layer components {
       .hero {
-        max-inline-size: 1280px;
+        max-inline-size: 1440px;
         inline-size: 100%;
         margin-inline: auto;
-        padding: 2.6rem 1.5rem 1.4rem;
+        padding: 2.2rem 1.5rem 1.2rem;
         text-align: center;
       }
 
@@ -72,51 +72,55 @@
       }
 
       .hero h1 {
-        margin: 0.8rem 0 0.5rem;
+        margin: 0.75rem 0 0.45rem;
         font-family: var(--font-serif);
-        font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+        font-size: clamp(1.85rem, 3.4vw, 2.7rem);
         font-weight: 600;
         letter-spacing: 0.01em;
       }
 
       .hero p {
         margin: 0 auto;
-        max-inline-size: 62ch;
+        max-inline-size: 68ch;
         color: var(--text-secondary);
-        font-size: 0.98rem;
+        font-size: 0.95rem;
       }
 
       .gallery {
         flex: 1;
-        max-inline-size: 1280px;
+        max-inline-size: 1440px;
         inline-size: 100%;
         margin-inline: auto;
-        padding: 1rem 1.5rem 2.8rem;
+        padding: 1rem 1.5rem 2.6rem;
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.35rem;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.15rem;
       }
 
-      @media (max-width: 820px) {
+      @media (max-width: 1200px) {
+        .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 680px) {
         .gallery { grid-template-columns: minmax(0, 1fr); }
       }
 
       .film-card {
         display: flex;
         flex-direction: column;
-        border-radius: 18px;
+        border-radius: 16px;
         overflow: hidden;
         background: var(--bg-card);
         border: 1px solid var(--border-subtle);
         text-decoration: none;
         color: inherit;
-        box-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+        box-shadow: 0 18px 46px rgb(0 0 0 / 0.45);
         transition: border-color 180ms ease, transform 200ms ease, box-shadow 200ms ease;
       }
 
       .film-card:hover {
         border-color: var(--card-accent, #6ee7f9);
-        box-shadow: 0 24px 60px rgb(0 0 0 / 0.65), 0 0 28px color-mix(in srgb, var(--card-accent) 22%, transparent);
+        box-shadow: 0 22px 54px rgb(0 0 0 / 0.65), 0 0 26px color-mix(in srgb, var(--card-accent) 22%, transparent);
         @media (prefers-reduced-motion: no-preference) {
           transform: translateY(-3px);
         }
@@ -139,74 +143,77 @@
 
       .poster-badge {
         position: absolute;
-        inset-block-start: 0.8rem;
-        inset-inline-start: 0.85rem;
-        padding: 0.22rem 0.65rem;
+        inset-block-start: 0.65rem;
+        inset-inline-start: 0.7rem;
+        padding: 0.18rem 0.56rem;
         border-radius: 999px;
-        background: rgb(5 8 18 / 0.78);
+        background: rgb(5 8 18 / 0.8);
         border: 1px solid color-mix(in srgb, var(--card-accent) 55%, transparent);
         color: var(--card-accent);
         font-family: var(--font-mono);
-        font-size: 0.7rem;
+        font-size: 0.65rem;
         letter-spacing: 0.05em;
         backdrop-filter: blur(6px);
       }
 
       .poster-duration {
         position: absolute;
-        inset-block-end: 0.75rem;
-        inset-inline-end: 0.85rem;
-        padding: 0.18rem 0.55rem;
+        inset-block-end: 0.6rem;
+        inset-inline-end: 0.7rem;
+        padding: 0.14rem 0.48rem;
         border-radius: 6px;
-        background: rgb(5 8 18 / 0.82);
+        background: rgb(5 8 18 / 0.84);
         font-family: var(--font-mono);
-        font-size: 0.72rem;
+        font-size: 0.67rem;
         color: #e2e8f0;
       }
 
       .card-body {
-        padding: 1.05rem 1.2rem 1.2rem;
+        padding: 0.92rem 1.02rem 1.05rem;
         display: flex;
         flex-direction: column;
-        gap: 0.42rem;
+        gap: 0.36rem;
         flex: 1;
       }
 
       .card-body h2 {
         margin: 0;
         font-family: var(--font-serif);
-        font-size: 1.25rem;
+        font-size: 1.12rem;
         font-weight: 600;
         color: var(--text-primary);
       }
 
       .card-desc {
         margin: 0;
-        font-size: 0.88rem;
+        font-size: 0.82rem;
         color: var(--text-secondary);
+        line-height: 1.45;
         flex: 1;
       }
 
       .card-meta {
-        margin-block-start: 0.55rem;
-        padding-block-start: 0.65rem;
+        margin-block-start: 0.5rem;
+        padding-block-start: 0.55rem;
         border-block-start: 1px solid rgb(148 163 214 / 0.12);
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 0.4rem;
         font-family: var(--font-mono);
-        font-size: 0.74rem;
+        font-size: 0.69rem;
         color: var(--text-muted);
       }
 
       .watch-cta {
         color: var(--card-accent);
         font-weight: 600;
+        white-space: nowrap;
       }
 
       .hub-footer {
         text-align: center;
-        padding: 1rem 1.5rem 1.6rem;
+        padding: 0.95rem 1.5rem 1.5rem;
         border-block-start: 1px solid var(--border-subtle);
         font-size: 0.8rem;
         color: var(--text-muted);
@@ -216,9 +223,9 @@
 </head>
 <body>
   <header class="hero">
-    <span class="hero-kicker">HTML5 Procedural Cinema Anthology</span>
-    <h1>Four Films on Structure, Reality, Ethics &amp; Life</h1>
-    <p>Each film is rendered live at 60 FPS with pure HTML5 Canvas 2D, procedural Web Audio synthesis, WebM video export, and a synchronized Logic Window revealing the formal architecture beneath every scene.</p>
+    <span class="hero-kicker">HTML5 Procedural Cinema Anthology · 8 Films</span>
+    <h1>Structure, Reality, Ethics, Life, Cosmos, Sound, Mind &amp; Beauty</h1>
+    <p>Eight real-time 60 FPS HTML5 films — each with its own procedural Web Audio score, downloadable WebM export, and a synchronized Logic Window revealing the formal machinery beneath every scene.</p>
   </header>
 
   <main class="gallery">
@@ -230,10 +237,10 @@
       </div>
       <div class="card-body">
         <h2>The Family of Mathematics</h2>
-        <p class="card-desc">A visual symphony spanning Logic, Primes, Abstract &amp; Linear Algebra, Non-Euclidean Geometry, Calculus, Topology, Probability, Chaos, and Category Theory.</p>
+        <p class="card-desc">Logic, Primes, Abstract &amp; Linear Algebra, Non-Euclidean Geometry, Calculus, Topology, Probability, Chaos, and Category Theory.</p>
         <div class="card-meta">
-          <span>Logic Window: Logic Kernel</span>
-          <span class="watch-cta">Watch Film →</span>
+          <span>Logic Kernel</span>
+          <span class="watch-cta">Watch →</span>
         </div>
       </div>
     </a>
@@ -246,10 +253,10 @@
       </div>
       <div class="card-body">
         <h2>The Weave of Reality</h2>
-        <p class="card-desc">An interpretation of emergent realism: quantum relation, cosmic complexity peaks, self-organizing life, predictive minds, epistemic humility, and the self-observing cosmos.</p>
+        <p class="card-desc">Emergent realism across quantum relations, cosmic complexity peaks, self-organizing life, predictive minds, and epistemic humility.</p>
         <div class="card-meta">
-          <span>Logic Window: Ontology Kernel</span>
-          <span class="watch-cta">Watch Film →</span>
+          <span>Ontology Kernel</span>
+          <span class="watch-cta">Watch →</span>
         </div>
       </div>
     </a>
@@ -262,10 +269,10 @@
       </div>
       <div class="card-body">
         <h2>The Geometry of Care</h2>
-        <p class="card-desc">A pluralist moral philosophy uniting the weight of sentience, Rawls's Veil of Ignorance, the triad of Duty–Consequence–Virtue, generous cooperation, truthful agency, and the expanding moral circle.</p>
+        <p class="card-desc">Sentience, Rawls's Veil of Ignorance, Duty–Consequence–Virtue, generous cooperation, truthful agency, and the expanding moral circle.</p>
         <div class="card-meta">
-          <span>Logic Window: Ethical Engine</span>
-          <span class="watch-cta">Watch Film →</span>
+          <span>Ethical Engine</span>
+          <span class="watch-cta">Watch →</span>
         </div>
       </div>
     </a>
@@ -278,10 +285,74 @@
       </div>
       <div class="card-body">
         <h2>The Art of Becoming</h2>
-        <p class="card-desc">A poetic reflection on living well: deep presence in the Now, the beauty of impermanence, Kintsugi resilience, curiosity and flow, solitude in harmony with love, and passing the lantern.</p>
+        <p class="card-desc">Presence in the Now, the gift of impermanence, Kintsugi resilience, curiosity and flow, solitude in harmony with love, and passing the lantern.</p>
         <div class="card-meta">
-          <span>Logic Window: Life Compass</span>
-          <span class="watch-cta">Watch Film →</span>
+          <span>Life Compass</span>
+          <span class="watch-cta">Watch →</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="film-card" href="physics/index.html" style="--card-accent: #22d3ee;">
+      <div class="poster-wrap">
+        <canvas class="poster-canvas" data-poster="physics" aria-hidden="true"></canvas>
+        <span class="poster-badge">V · PHYSICS &amp; COSMOS</span>
+        <span class="poster-duration">6 Movements · 02:00</span>
+      </div>
+      <div class="card-body">
+        <h2>The Symphony of Forces</h2>
+        <p class="card-desc">Noether symmetry, Maxwell’s E⊥B light waves, statistical entropy, Einstein’s curved spacetime, quantum tunneling, and force unification.</p>
+        <div class="card-meta">
+          <span>Physics Kernel</span>
+          <span class="watch-cta">Watch →</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="film-card" href="music/index.html" style="--card-accent: #facc15;">
+      <div class="poster-wrap">
+        <canvas class="poster-canvas" data-poster="music" aria-hidden="true"></canvas>
+        <span class="poster-badge">VI · MUSIC &amp; HARMONY</span>
+        <span class="poster-duration">6 Movements · 02:00</span>
+      </div>
+      <div class="card-body">
+        <h2>The Architecture of Sound</h2>
+        <p class="card-desc">Overtones, Lissajous consonance ratios, Euclidean polyrhythms, Chladni cymatics, polyphonic counterpoint, and harmonic resolution.</p>
+        <div class="card-meta">
+          <span>Harmonic Analyzer</span>
+          <span class="watch-cta">Watch →</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="film-card" href="intelligence/index.html" style="--card-accent: #34d399;">
+      <div class="poster-wrap">
+        <canvas class="poster-canvas" data-poster="intelligence" aria-hidden="true"></canvas>
+        <span class="poster-badge">VII · MINDS &amp; AI</span>
+        <span class="poster-duration">6 Movements · 02:00</span>
+      </div>
+      <div class="card-body">
+        <h2>The Mirror of Intelligence</h2>
+        <p class="card-desc">Hebbian plasticity, symbolic search trees, gradient descent, Transformer Self-Attention, compression as insight, and Human–AI symbiosis.</p>
+        <div class="card-meta">
+          <span>Cognition Monitor</span>
+          <span class="watch-cta">Watch →</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="film-card" href="art/index.html" style="--card-accent: #f59e0b;">
+      <div class="poster-wrap">
+        <canvas class="poster-canvas" data-poster="art" aria-hidden="true"></canvas>
+        <span class="poster-badge">VIII · AESTHETICS &amp; ART</span>
+        <span class="poster-duration">6 Movements · 02:00</span>
+      </div>
+      <div class="card-body">
+        <h2>The Grammar of Beauty</h2>
+        <p class="card-desc">Golden proportion spirals, 10-fold Girih star rosettes, Renaissance perspective, color chords, Barnsley fractals, and negative space (Ma).</p>
+        <div class="card-meta">
+          <span>Composition Studio</span>
+          <span class="watch-cta">Watch →</span>
         </div>
       </div>
     </a>
@@ -300,8 +371,8 @@
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvases.forEach((c) => {
           const r = c.getBoundingClientRect();
-          c.width = Math.max(320, Math.round(r.width * dpr));
-          c.height = Math.max(180, Math.round(r.height * dpr));
+          c.width = Math.max(280, Math.round(r.width * dpr));
+          c.height = Math.max(158, Math.round(r.height * dpr));
         });
       }
       resizeAll();
@@ -318,57 +389,99 @@
           ctx.fillRect(0, 0, w, h);
 
           if (kind === 'math') {
-            // Golden prime spiral + category mandala
             for (let i = 0; i < 9; i++) {
               const a = (i / 9) * Math.PI * 2 + t * 0.25;
               const x = cx + Math.cos(a) * minD * 0.34, y = cy + Math.sin(a) * minD * 0.30;
               ctx.strokeStyle = 'rgba(110, 231, 249, 0.28)';
               ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
               ctx.fillStyle = `hsl(${180 + i * 24}, 90%, 68%)`;
-              ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
             }
             ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.arc(cx, cy, minD * 0.14, 0, Math.PI * 2); ctx.stroke();
             ctx.fillStyle = '#fef9c3'; ctx.font = `600 ${Math.round(minD * 0.13)}px Georgia, serif`;
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('∑', cx, cy + 2);
           } else if (kind === 'worldview') {
-            // Nested cosmic strata + wave rings
             const cols = ['#fde047', '#c084fc', '#34d399', '#fbbf24', '#38bdf8'];
             cols.forEach((col, i) => {
               const r = minD * (0.40 - i * 0.072);
-              ctx.strokeStyle = col + 'aa'; ctx.lineWidth = 1.8;
+              ctx.strokeStyle = col + 'aa'; ctx.lineWidth = 1.6;
               ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-              const a = t * (0.4 + i * 0.16) * (i % 2 ? -1 : 1);
+              const a = t * (0.4 + i * 0.16) * (i % 2 ? -1 : 1) + i;
               ctx.fillStyle = col;
-              ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 3.8, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 3.5, 0, Math.PI * 2); ctx.fill();
             });
           } else if (kind === 'morality') {
-            // Moral triad + glowing balanced orb
             const r = minD * 0.34;
             const pts = [
               [cx, cy - r * 0.85, '#a78bfa'],
               [cx - r * 0.9, cy + r * 0.65, '#fb7185'],
               [cx + r * 0.9, cy + r * 0.65, '#2dd4bf']
             ];
-            ctx.strokeStyle = 'rgba(248, 250, 252, 0.35)'; ctx.lineWidth = 1.8;
+            ctx.strokeStyle = 'rgba(248, 250, 252, 0.35)'; ctx.lineWidth = 1.6;
             ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.closePath(); ctx.stroke();
             const ox = cx + Math.sin(t * 0.9) * minD * 0.08, oy = cy + Math.cos(t * 0.8) * minD * 0.06;
             pts.forEach(([x, y, col]) => {
               ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ox, oy); ctx.stroke();
-              ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill();
             });
-            ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(ox, oy, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(ox, oy, 6.5, 0, Math.PI * 2); ctx.fill();
           } else if (kind === 'life') {
-            // Serene dawn ripples + glowing rising lanterns
             for (let i = 0; i < 6; i++) {
               const ph = (t * 0.25 + i / 6) % 1;
               ctx.strokeStyle = `rgba(251, 146, 60, ${((1 - ph) * 0.55).toFixed(2)})`;
-              ctx.lineWidth = 1.6;
+              ctx.lineWidth = 1.5;
               ctx.beginPath(); ctx.ellipse(cx, cy + minD * 0.06, ph * minD * 0.45, ph * minD * 0.26, 0, 0, Math.PI * 2); ctx.stroke();
             }
             const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, minD * 0.16);
             g.addColorStop(0, '#fff7ed'); g.addColorStop(0.45, '#fb923c'); g.addColorStop(1, 'transparent');
             ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, minD * 0.16, 0, Math.PI * 2); ctx.fill();
+          } else if (kind === 'physics') {
+            // Spacetime curved gravity well + bent photon arcs
+            ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)'; ctx.lineWidth = 1.2;
+            for (let r = 1; r <= 5; r++) {
+              ctx.beginPath(); ctx.ellipse(cx, cy + r * 4, minD * (0.1 + r * 0.075), minD * (0.06 + r * 0.042), 0, 0, Math.PI * 2); ctx.stroke();
+            }
+            ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.ellipse(cx, cy, minD * 0.36, minD * 0.18, 0.25, 0, Math.PI * 2); ctx.stroke();
+            const px = cx + Math.cos(t * 1.4) * minD * 0.36, py = cy + Math.sin(t * 1.4) * minD * 0.18;
+            ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
+          } else if (kind === 'music') {
+            // Luminous 3:2 Lissajous consonance knot
+            ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            for (let i = 0; i <= 180; i++) {
+              const a = (i / 180) * Math.PI * 2;
+              const x = cx + Math.sin(3 * a + t * 0.8) * minD * 0.36;
+              const y = cy + Math.sin(2 * a) * minD * 0.30;
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          } else if (kind === 'intelligence') {
+            // Double-helix Human-AI symbiosis wave
+            for (let i = 0; i <= 28; i++) {
+              const f = i / 28, x = w * (0.12 + f * 0.76), ph = f * Math.PI * 3.5 - t * 1.5;
+              const y1 = cy + Math.sin(ph) * h * 0.22, y2 = cy - Math.sin(ph) * h * 0.22;
+              if (i % 3 === 0) {
+                ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
+              }
+              ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(x, y1, 3.2, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(x, y2, 3.2, 0, Math.PI * 2); ctx.fill();
+            }
+          } else if (kind === 'art') {
+            // Rotating 10-fold Girih rosette star
+            const R = minD * 0.35;
+            ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            for (let k = 0; k <= 20; k++) {
+              const a = (k / 20) * Math.PI * 2 + t * 0.22;
+              const rad = k % 2 === 0 ? R : R * 0.52;
+              const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+              if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.closePath(); ctx.stroke();
+            ctx.strokeStyle = '#60a5fa'; ctx.beginPath(); ctx.arc(cx, cy, R * 0.52, 0, Math.PI * 2); ctx.stroke();
           }
         });
         if (!reduced) requestAnimationFrame(drawPosters);
