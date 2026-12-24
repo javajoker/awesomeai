@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Solstice of Light — An HTML5 Audiovisual Poem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage" id="stage" data-ui-visible="true" data-playing="false">
+    <!-- Layer 1: Real-Time WebGL2 Volumetric & Raymarched Light Shader -->
+    <canvas id="gl-canvas" class="cinema-layer" aria-hidden="true"></canvas>
+    <!-- Layer 2: High-DPI Silk Filaments, Embers & Calligraphic Light -->
+    <canvas id="fx-canvas" class="cinema-layer" role="img" aria-label="Solstice of Light — procedural HTML5 audiovisual art film"></canvas>
+
+    <!-- Top Whisper Bar (auto-hides during playback) -->
+    <header class="top-veil">
+      <div class="top-left">
+        <a href="../index.html" class="glass-chip" id="link-anthology">← Anthology</a>
+        <span class="act-indicator" id="act-indicator">I · First Breath</span>
+      </div>
+
+      <div class="top-right">
+        <select id="lang-select" class="glass-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="es">Español</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button type="button" id="btn-whispers" class="glass-chip" aria-pressed="true">Poetic Text</button>
+        <button type="button" id="btn-export" class="glass-chip glass-chip--gold" aria-pressed="false">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span id="export-label">Export WebM</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Poetic Whisper Line (centered, gossamer serif, optional) -->
+    <div class="whisper-wrap" id="whisper-wrap" aria-live="polite" aria-atomic="true">
+      <p class="whisper-text" id="whisper-text"></p>
+    </div>
+
+    <!-- Opening / Paused Invitation -->
+    <div class="opening-veil" id="opening-veil">
+      <div class="opening-card">
+        <p class="opening-kicker" id="opening-kicker">HTML5 AUDIOVISUAL POEM · WEBGL2 + GENERATIVE SOUND</p>
+        <h1 class="opening-title" id="opening-title">Solstice of Light</h1>
+        <p class="opening-sub" id="opening-sub">Five movements of liquid gold, drifting silk, refracted crystal, twilight sea, and stillness.</p>
+        <button type="button" id="btn-enter" class="enter-btn">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="enter-icon"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <span id="enter-label">Enter the Film</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Recording Status Pill -->
+    <div class="rec-pill" id="rec-pill" hidden role="status" aria-live="polite">
+      <span class="rec-pulse" aria-hidden="true"></span>
+      <span id="rec-text">Recording WebM… 00:00</span>
+    </div>
+
+    <!-- Floating Bottom Transport Pill (auto-hides during playback) -->
+    <nav class="bottom-veil" aria-label="Film playback controls">
+      <div class="transport-pill">
+        <button type="button" id="btn-play" class="t-btn" aria-label="Play">
+          <svg id="ic-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <svg id="ic-pause" aria-hidden="true" viewBox="0 0 24 24" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor"/></svg>
+        </button>
+
+        <div class="act-dots" id="act-dots" role="group" aria-label="Jump to act"></div>
+
+        <div class="scrubber-box">
+          <div class="scrubber-track" aria-hidden="true">
+            <div class="scrubber-fill" id="scrubber-fill"></div>
+          </div>
+          <label for="scrubber" class="visually-hidden">Seek film</label>
+          <input type="range" id="scrubber" class="scrubber-input" min="0" max="140" step="0.05" value="0">
+        </div>
+
+        <span class="t-time" id="t-time">00:00 / 02:20</span>
+
+        <button type="button" id="btn-mute" class="t-btn" aria-label="Mute" aria-pressed="false">
+          <svg id="ic-vol-on" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/></svg>
+          <svg id="ic-vol-off" aria-hidden="true" viewBox="0 0 24 24" hidden><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" fill="currentColor"/></svg>
+        </button>
+
+        <button type="button" id="btn-fs" class="t-btn" aria-label="Fullscreen">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </nav>
+  </main>
+
+  <script defer src="shaders.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="film.js"></script>
+</body>
+</html>
