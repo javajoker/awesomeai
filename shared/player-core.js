@@ -60,7 +60,8 @@
     update(frameState) {
       const { chapter, index, stepIdx, codeLine, telemetry, logicState } = frameState;
 
-      if (this.lastChapterId !== chapter.id) {
+      const chapterChanged = this.lastChapterId !== chapter.id;
+      if (chapterChanged) {
         this.lastChapterId = chapter.id;
         this.lastStepIdx = -1;
         this.lastCodeLine = -1;
@@ -82,7 +83,7 @@
       }
 
       this.telemetryCounter++;
-      if (this.telemetryCounter % 4 === 0 || this.telemetryCounter === 1) {
+      if (chapterChanged || this.telemetryCounter % 4 === 0 || this.telemetryCounter === 1) {
         this._renderTelemetry(telemetry);
       }
 

@@ -52,7 +52,8 @@
       const { chapter, index, stepIdx, codeLine, telemetry, logicState } = frameState;
 
       // Update chapter static metadata when movement changes
-      if (this.lastChapterId !== chapter.id) {
+      const chapterChanged = this.lastChapterId !== chapter.id;
+      if (chapterChanged) {
         this.lastChapterId = chapter.id;
         this.lastStepIdx = -1;
         this.lastCodeLine = -1;
@@ -75,7 +76,7 @@
 
       // Throttle DOM telemetry updates slightly (~15Hz) so text stays crisp & readable
       this.telemetryCounter++;
-      if (this.telemetryCounter % 4 === 0 || this.telemetryCounter === 1) {
+      if (chapterChanged || this.telemetryCounter % 4 === 0 || this.telemetryCounter === 1) {
         this._renderTelemetry(telemetry);
       }
 

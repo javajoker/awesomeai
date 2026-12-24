@@ -424,9 +424,9 @@
         }
       }
 
-      ctx.font = `600 ${Math.round(minD * 0.024)}px ui-monospace, monospace`;
-      ctx.fillStyle = '#e9d5ff'; ctx.textAlign = 'center';
-      ctx.fillText(`Chladni Mode (n=${n}, m=${m}) · Nodal Resonance`, cx, h * 0.13);
+      ctx.font = `600 ${Math.round(minD * 0.022)}px ui-monospace, monospace`;
+      ctx.fillStyle = '#e9d5ff'; ctx.textAlign = 'right';
+      ctx.fillText(`Chladni Mode (n=${n}, m=${m})`, w * 0.95, h * 0.09);
 
       out = {
         stepIdx: p < 0.34 ? 0 : p < 0.67 ? 1 : 2,
