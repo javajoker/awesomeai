@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>The Family of Mathematics — HTML5 Procedural Cinema</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#cinema-stage" class="skip-link">Skip to cinema player</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-sigil" aria-hidden="true">∑</span>
+      <div class="brand-text">
+        <h1>The Family of Mathematics</h1>
+        <p class="brand-subtitle">An HTML5 Procedural Film in Ten Movements</p>
+      </div>
+    </div>
+
+    <div class="header-actions" role="toolbar" aria-label="Cinema view and export actions">
+      <button type="button" id="btn-toggle-logic" class="pill-btn" aria-expanded="true" aria-controls="logic-window">
+        <span class="btn-dot" aria-hidden="true"></span>
+        <span>Logic Window</span>
+      </button>
+      <button type="button" id="btn-dock-mode" class="pill-btn" aria-pressed="false" title="Switch Logic Window between floating Picture-in-Picture and docked side panel">
+        <span>Float PiP</span>
+      </button>
+      <button type="button" id="btn-transcript" class="pill-btn">
+        <span>Transcript</span>
+      </button>
+      <button type="button" id="btn-record" class="pill-btn pill-btn--accent" aria-pressed="false">
+        <span class="rec-indicator" aria-hidden="true"></span>
+        <span id="record-label">Export WebM</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="cinema-stage" class="cinema-stage" data-layout="docked" tabindex="-1">
+    <!-- Main 16:9 HTML5 Video Viewport -->
+    <section class="viewport-shell" aria-label="Main mathematical film viewport">
+      <div class="canvas-frame" id="canvas-frame">
+        <canvas id="main-canvas" role="img" aria-label="Animated visualization of the branches of mathematics"></canvas>
+
+        <!-- Minimal HUD Chapter Badge (top-left) -->
+        <div class="cinema-hud-top" aria-hidden="true">
+          <div class="movement-pill">
+            <span class="movement-num" id="hud-movement-num">I</span>
+            <span class="movement-name" id="hud-movement-name">Foundations &amp; Logic</span>
+          </div>
+          <div class="hud-era" id="hud-era">Axioms · Sets · Truth</div>
+        </div>
+
+        <!-- Synchronized Captions / Narration Overlay -->
+        <div class="captions-overlay" id="captions-overlay" aria-live="polite" aria-atomic="true">
+          <p class="caption-line" id="caption-text">From the empty set, the entire cosmos of mathematical thought awakens.</p>
+        </div>
+
+        <!-- Initial / Paused Center Play Overlay -->
+        <div class="center-overlay" id="center-overlay">
+          <button type="button" id="btn-hero-play" class="hero-play-btn" aria-label="Play The Family of Mathematics film">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon-play-lg">
+              <path d="M8 5.14v14l11-7-11-7z" fill="currentColor"/>
+            </svg>
+            <span class="hero-play-meta">
+              <span class="hero-play-title">Watch the Film</span>
+              <span class="hero-play-sub">10 Movements · 02:30 · Procedural Audio &amp; Live Logic</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Recording Status Badge -->
+        <div class="recording-banner" id="recording-banner" hidden role="status" aria-live="polite">
+          <span class="rec-dot-pulse" aria-hidden="true"></span>
+          <span id="recording-status-text">Recording WebM… 00:00</span>
+        </div>
+      </div>
+
+      <!-- Video Transport Controls Bar -->
+      <div class="controls-bar" role="region" aria-label="Video playback controls">
+        <!-- Timeline Scrubber with Chapter Segments -->
+        <div class="timeline-wrap">
+          <div class="chapter-markers" id="chapter-markers" aria-hidden="true"></div>
+          <label for="timeline-scrubber" class="visually-hidden">Seek film timeline</label>
+          <input
+            type="range"
+            id="timeline-scrubber"
+            class="timeline-scrubber"
+            min="0"
+            max="150"
+            step="0.05"
+            value="0"
+            aria-valuemin="0"
+            aria-valuemax="150"
+            aria-valuenow="0"
+            aria-valuetext="00:00 of 02:30, Movement I: Foundations and Logic"
+          >
+          <div class="timeline-tooltip" id="timeline-tooltip" aria-hidden="true"></div>
+        </div>
+
+        <div class="controls-row">
+          <div class="controls-left">
+            <button type="button" id="btn-play-pause" class="ctrl-btn ctrl-btn--primary" aria-label="Play">
+              <svg id="icon-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <svg id="icon-pause" aria-hidden="true" viewBox="0 0 24 24" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+
+            <button type="button" id="btn-prev-chapter" class="ctrl-btn" aria-label="Previous movement">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" fill="currentColor"/></svg>
+            </button>
+
+            <button type="button" id="btn-next-chapter" class="ctrl-btn" aria-label="Next movement">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor"/></svg>
+            </button>
+
+            <div class="audio-group">
+              <button type="button" id="btn-mute" class="ctrl-btn" aria-label="Mute soundtrack" aria-pressed="false">
+                <svg id="icon-vol-on" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/></svg>
+                <svg id="icon-vol-off" aria-hidden="true" viewBox="0 0 24 24" hidden><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" fill="currentColor"/></svg>
+              </button>
+              <label for="volume-slider" class="visually-hidden">Soundtrack volume</label>
+              <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.02" value="0.65">
+            </div>
+
+            <span class="time-readout" id="time-readout" aria-live="off">00:00 / 02:30</span>
+          </div>
+
+          <div class="controls-right">
+            <label for="speed-select" class="visually-hidden">Playback speed</label>
+            <select id="speed-select" class="ctrl-select" aria-label="Playback speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1.0×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2.0×</option>
+            </select>
+
+            <button type="button" id="btn-captions" class="ctrl-btn ctrl-btn--text" aria-pressed="true" aria-label="Toggle captions">
+              CC
+            </button>
+
+            <button type="button" id="btn-fullscreen" class="ctrl-btn" aria-label="Enter fullscreen">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Strip Navigation -->
+      <nav class="chapter-strip" aria-label="Film movements">
+        <ol class="chapter-list" id="chapter-list"></ol>
+      </nav>
+    </section>
+
+    <!-- Separate Smaller Window: Underlying Mathematical Logic Inspector -->
+    <aside id="logic-window" class="logic-window" aria-label="Underlying mathematical logic inspector">
+      <div class="logic-titlebar" id="logic-drag-handle">
+        <div class="logic-title-group">
+          <span class="logic-led" aria-hidden="true"></span>
+          <h2 class="logic-title">Logic Kernel</h2>
+          <span class="logic-branch-tag" id="logic-branch-tag">ZFC / FOL</span>
+        </div>
+        <div class="logic-window-btns">
+          <button type="button" id="btn-logic-popmode" class="icon-mini-btn" aria-label="Toggle floating window mode" title="Float or dock window">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="btn-logic-close" class="icon-mini-btn" aria-label="Hide Logic Kernel window" title="Hide Logic Window">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="logic-body">
+        <!-- Formal Symbolic Axioms / Theorem Block -->
+        <section class="logic-card logic-card--formula">
+          <div class="logic-card-head">
+            <span class="logic-kicker">FORMAL AXIOM / LAW</span>
+            <span class="logic-step-badge" id="logic-step-badge">STEP 1/3</span>
+          </div>
+          <div class="formula-display" id="logic-formula">∅ = { x | x ≠ x }</div>
+          <p class="formula-note" id="logic-explanation">Every mathematical object can be constructed from the empty set and logical inference.</p>
+        </section>
+
+        <!-- Secondary Live Structural Diagram Canvas -->
+        <section class="logic-card logic-card--canvas">
+          <div class="logic-card-head">
+            <span class="logic-kicker" id="logic-diagram-title">STRUCTURAL SKELETON</span>
+            <span class="logic-live-pill">LIVE</span>
+          </div>
+          <div class="logic-canvas-wrap">
+            <canvas id="logic-canvas" role="img" aria-label="Real-time mathematical structure diagram corresponding to the active movement"></canvas>
+          </div>
+        </section>
+
+        <!-- Live Telemetry / Numerical Invariants -->
+        <section class="logic-card logic-card--telemetry">
+          <div class="logic-card-head">
+            <span class="logic-kicker">COMPUTED INVARIANTS</span>
+          </div>
+          <dl class="telemetry-grid" id="logic-telemetry"></dl>
+        </section>
+
+        <!-- Live Pseudocode / Proof Derivation Trace -->
+        <section class="logic-card logic-card--code">
+          <div class="logic-card-head">
+            <span class="logic-kicker">UNDERLYING ALGORITHM</span>
+          </div>
+          <pre class="logic-code" id="logic-code"></pre>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      Shortcuts: <kbd>Space</kbd> Play/Pause · <kbd>←</kbd>/<kbd>→</kbd> Movements · <kbd>L</kbd> Logic Window · <kbd>C</kbd> Captions · <kbd>M</kbd> Mute · <kbd>F</kbd> Fullscreen
+    </p>
+    <p class="footer-note">Pure HTML5 Canvas 2D + Web Audio API + MediaRecorder · 60 FPS Procedural Mathematics</p>
+  </footer>
+
+  <!-- Accessible Transcript & Chapter Guide Modal -->
+  <dialog id="transcript-dialog" class="transcript-dialog" aria-labelledby="transcript-title">
+    <div class="dialog-header">
+      <h2 id="transcript-title">Film Narration &amp; Mathematical Guide</h2>
+      <button type="button" id="btn-close-transcript" class="ctrl-btn" aria-label="Close transcript dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="transcript-content"></div>
+  </dialog>
+
+  <script defer src="js/chapters.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/scenes.js"></script>
+  <script defer src="js/logic-panel.js"></script>
+  <script defer src="js/player.js"></script>
+</body>
+</html>
