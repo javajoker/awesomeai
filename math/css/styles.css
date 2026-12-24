@@ -662,6 +662,15 @@
     cursor: pointer;
   }
 
+  .lang-select {
+    min-block-size: 2.15rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-pill);
+    border-color: var(--border-strong);
+    background: var(--bg-surface);
+    font-size: 0.78rem;
+  }
+
   .audio-group {
     display: inline-flex;
     align-items: center;

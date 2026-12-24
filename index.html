@@ -58,6 +58,26 @@
         text-align: center;
       }
 
+      .hero-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .lang-select {
+        min-block-size: 2rem;
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: #0f1629;
+        color: var(--text-primary);
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        cursor: pointer;
+      }
+
       .hero-kicker {
         display: inline-block;
         padding: 0.24rem 0.78rem;
@@ -223,9 +243,11 @@
 </head>
 <body>
   <header class="hero">
-    <span class="hero-kicker">HTML5 Procedural Cinema Anthology · 8 Films</span>
-    <h1>Structure, Reality, Ethics, Life, Cosmos, Sound, Mind &amp; Beauty</h1>
-    <p>Eight real-time 60 FPS HTML5 films — each with its own procedural Web Audio score, downloadable WebM export, and a synchronized Logic Window revealing the formal machinery beneath every scene.</p>
+    <div class="hero-top-row" id="hub-top-row">
+      <span class="hero-kicker" id="hub-kicker">HTML5 Procedural Cinema Anthology · 8 Films</span>
+    </div>
+    <h1 id="hub-heading">Structure, Reality, Ethics, Life, Cosmos, Sound, Mind &amp; Beauty</h1>
+    <p id="hub-lead">Eight real-time 60 FPS HTML5 films — each with its own procedural Web Audio score, downloadable WebM export, and a synchronized Logic Window revealing the formal machinery beneath every scene.</p>
   </header>
 
   <main class="gallery">
@@ -358,9 +380,44 @@
     </a>
   </main>
 
-  <footer class="hub-footer">
+  <footer class="hub-footer" id="hub-footer">
     Zero external dependencies · Pure HTML5 Canvas 2D + Web Audio API + MediaRecorder WebM Export
   </footer>
+
+  <script defer src="shared/i18n-core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.CinemaI18n) return;
+      window.CinemaI18n.mountLanguageSwitcher('#hub-top-row');
+
+      function applyHubLang() {
+        const ui = window.CinemaI18n.getUI();
+        const hub = ui.hub;
+        document.documentElement.lang = window.CinemaI18n.getLang() === 'zh' ? 'zh-CN' : window.CinemaI18n.getLang();
+        document.title = hub.pageTitle;
+        document.getElementById('hub-kicker').textContent = hub.kicker;
+        document.getElementById('hub-heading').textContent = hub.heading;
+        document.getElementById('hub-lead').textContent = hub.lead;
+        document.getElementById('hub-footer').textContent = hub.footer;
+
+        document.querySelectorAll('.film-card').forEach(function (card) {
+          const poster = card.querySelector('.poster-canvas');
+          const id = poster && poster.dataset.poster;
+          const info = id && hub.cards[id];
+          if (!info) return;
+          card.querySelector('.poster-badge').textContent = info.badge;
+          card.querySelector('.poster-duration').textContent = info.duration;
+          card.querySelector('h2').textContent = info.title;
+          card.querySelector('.card-desc').textContent = info.desc;
+          card.querySelector('.card-meta span:first-child').textContent = info.logic;
+          card.querySelector('.watch-cta').textContent = hub.watchCta;
+        });
+      }
+
+      window.CinemaI18n.onChange(applyHubLang);
+      applyHubLang();
+    });
+  </script>
 
   <script>
     (function () {

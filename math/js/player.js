@@ -88,11 +88,43 @@
       this._buildTranscript();
       this._bindEvents();
       this._initDragLogicWindow();
+      this._initI18n();
       this._resizeCanvas();
 
       // Render opening frame immediately so canvas is richly alive before hitting Play
       this._renderFrame();
       this._startLoop();
+    }
+
+    _getLocChapter(ch, idx) {
+      return global.CinemaI18n ? global.CinemaI18n.getLocalizedChapter('math', ch, idx) : ch;
+    }
+
+    _initI18n() {
+      const i18n = global.CinemaI18n;
+      if (!i18n) return;
+      i18n.mountLanguageSwitcher('.header-actions');
+      const apply = () => {
+        this.activeChapterIndex = -1;
+        this.lastCaption = '';
+        MathCinema.CHAPTERS.forEach((ch, idx) => {
+          const loc = this._getLocChapter(ch, idx);
+          const nameEl = this.chapterButtons[idx] && this.chapterButtons[idx].querySelector('.chapter-btn-name');
+          if (nameEl) nameEl.textContent = loc.shortTitle;
+        });
+        this._buildTranscript();
+        const isEnded = !this.isPlaying && this.currentTime >= MathCinema.TOTAL_DURATION - 0.1;
+        i18n.applyCommonFilmChrome('math', this.isFloatingLogic, this.currentTime > 0.2 && !isEnded, isEnded, this.isRecording);
+        const ui = i18n.getUI();
+        this.btnPlayPause.setAttribute('aria-label', this.isPlaying ? ui.pause : ui.play);
+        this.btnPrev.setAttribute('aria-label', ui.prevMovement);
+        this.btnNext.setAttribute('aria-label', ui.nextMovement);
+        this.btnCaptions.setAttribute('aria-label', ui.captions);
+        this.btnFullscreen.setAttribute('aria-label', ui.fullscreen);
+        this._renderFrame();
+      };
+      i18n.onChange(apply);
+      apply();
     }
 
     _buildChapterUI() {
@@ -131,7 +163,9 @@
 
     _buildTranscript() {
       this.transcriptContent.textContent = '';
-      MathCinema.CHAPTERS.forEach((ch) => {
+      const ui = global.CinemaI18n ? global.CinemaI18n.getUI() : { jump: 'Jump', keyLawPrefix: 'Key Law' };
+      MathCinema.CHAPTERS.forEach((baseCh, idx) => {
+        const ch = this._getLocChapter(baseCh, idx);
         const item = document.createElement('article');
         item.className = 'transcript-item';
 
@@ -144,7 +178,7 @@
         const jump = document.createElement('button');
         jump.type = 'button';
         jump.className = 'transcript-jump';
-        jump.textContent = `Jump ${formatTime(ch.start)}`;
+        jump.textContent = `${ui.jump} ${formatTime(ch.start)}`;
         jump.addEventListener('click', () => {
           this.seek(ch.start + 0.05);
           this.transcriptDialog.close();
@@ -165,7 +199,7 @@
         formulaP.style.fontFamily = 'var(--font-mono)';
         formulaP.style.fontSize = '0.76rem';
         formulaP.style.color = '#cbd5f5';
-        formulaP.textContent = `Key Law: ${ch.formulas[0]}`;
+        formulaP.textContent = `${ui.keyLawPrefix}: ${ch.formulas[0]}`;
         item.appendChild(formulaP);
 
         this.transcriptContent.appendChild(item);
@@ -328,7 +362,8 @@
       if (!this.logicVisible && floating) this.setLogicVisible(true);
       this.stage.dataset.layout = floating ? 'floating' : 'docked';
       this.btnDockMode.setAttribute('aria-pressed', String(floating));
-      this.btnDockMode.querySelector('span').textContent = floating ? 'Dock Panel' : 'Float PiP';
+      const ui = global.CinemaI18n ? global.CinemaI18n.getUI() : { dockPanel: 'Dock Panel', floatPip: 'Float PiP' };
+      this.btnDockMode.querySelector('span').textContent = floating ? ui.dockPanel : ui.floatPip;
       // Clear custom dragged coordinates when docking back
       if (!floating) {
         this.logicWindow.style.left = '';
@@ -448,15 +483,16 @@
 
     _syncPlayUI() {
       const isEnded = !this.isPlaying && this.currentTime >= MathCinema.TOTAL_DURATION - 0.1;
+      const ui = global.CinemaI18n ? global.CinemaI18n.getUI() : { play: 'Play', pause: 'Pause', replayFilm: 'Replay the Film', resumeFilm: 'Resume Film', watchFilm: 'Watch the Film' };
       this.iconPlay.hidden = this.isPlaying;
       this.iconPause.hidden = !this.isPlaying;
       // Label toggles cleanly without aria-pressed (per WCAG guidance)
-      this.btnPlayPause.setAttribute('aria-label', this.isPlaying ? 'Pause' : 'Play');
+      this.btnPlayPause.setAttribute('aria-label', this.isPlaying ? ui.pause : ui.play);
       this.centerOverlay.dataset.playing = String(this.isPlaying);
       this.centerOverlay.dataset.ended = String(isEnded);
       const heroTitle = this.btnHeroPlay.querySelector('.hero-play-title');
       if (heroTitle) {
-        heroTitle.textContent = isEnded ? 'Replay the Film' : (this.currentTime > 0.2 ? 'Resume Film' : 'Watch the Film');
+        heroTitle.textContent = isEnded ? ui.replayFilm : (this.currentTime > 0.2 ? ui.resumeFilm : ui.watchFilm);
       }
     }
 
@@ -491,14 +527,15 @@
       // Update Web Audio engine
       this.audio.update(this.currentTime, index, chapter, this.playbackRate);
 
+      const locChapter = this._getLocChapter(chapter, index);
       // Update HUD & Theme accent when chapter changes
       if (this.activeChapterIndex !== index) {
         this.activeChapterIndex = index;
-        document.documentElement.style.setProperty('--accent', chapter.accent);
-        document.documentElement.style.setProperty('--accent-secondary', chapter.accent2);
-        this.hudNum.textContent = chapter.num;
-        this.hudName.textContent = chapter.title;
-        this.hudEra.textContent = chapter.era;
+        document.documentElement.style.setProperty('--accent', locChapter.accent);
+        document.documentElement.style.setProperty('--accent-secondary', locChapter.accent2);
+        this.hudNum.textContent = locChapter.num;
+        this.hudName.textContent = locChapter.title;
+        this.hudEra.textContent = locChapter.era;
 
         this.chapterButtons.forEach((btn, i) => {
           if (i === index) btn.setAttribute('aria-current', 'step');
@@ -507,7 +544,7 @@
       }
 
       // Update synchronized captions
-      const cap = MathCinema.getCaptionAt(chapter, this.currentTime);
+      const cap = MathCinema.getCaptionAt(locChapter, this.currentTime);
       if (cap !== this.lastCaption) {
         this.lastCaption = cap;
         this.captionText.textContent = cap;

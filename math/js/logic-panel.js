@@ -50,23 +50,29 @@
 
     update(frameState) {
       const { chapter, index, stepIdx, codeLine, telemetry, logicState } = frameState;
+      const i18n = global.CinemaI18n;
+      const lang = i18n ? i18n.getLang() : 'en';
+      const locChapter = i18n ? i18n.getLocalizedChapter('math', chapter, index, lang) : chapter;
 
-      // Update chapter static metadata when movement changes
-      const chapterChanged = this.lastChapterId !== chapter.id;
+      // Update chapter static metadata when movement or language changes
+      const chapterKey = `${chapter.id}:${lang}`;
+      const chapterChanged = this.lastChapterId !== chapterKey;
       if (chapterChanged) {
-        this.lastChapterId = chapter.id;
+        this.lastChapterId = chapterKey;
         this.lastStepIdx = -1;
         this.lastCodeLine = -1;
-        if (this.elBranchTag) this.elBranchTag.textContent = chapter.tag;
-        if (this.elDiagramTitle) this.elDiagramTitle.textContent = chapter.diagramTitle;
-        this._renderCodeBlock(chapter.code, codeLine);
+        if (this.elBranchTag) this.elBranchTag.textContent = locChapter.tag;
+        if (this.elDiagramTitle) this.elDiagramTitle.textContent = locChapter.diagramTitle;
+        this._renderCodeBlock(locChapter.code, codeLine);
       }
 
       if (this.lastStepIdx !== stepIdx) {
         this.lastStepIdx = stepIdx;
-        if (this.elStepBadge) this.elStepBadge.textContent = `LAW ${stepIdx + 1}/${chapter.formulas.length}`;
-        if (this.elFormula) this.elFormula.textContent = chapter.formulas[stepIdx] || chapter.formulas[0];
-        if (this.elExplanation) this.elExplanation.textContent = chapter.explanations[stepIdx] || chapter.explanations[0];
+        const ui = i18n ? i18n.getUI() : null;
+        const lawLbl = (ui && ui.stepLabels && ui.stepLabels.LAW) || 'LAW';
+        if (this.elStepBadge) this.elStepBadge.textContent = `${lawLbl} ${stepIdx + 1}/${locChapter.formulas.length}`;
+        if (this.elFormula) this.elFormula.textContent = locChapter.formulas[stepIdx] || locChapter.formulas[0];
+        if (this.elExplanation) this.elExplanation.textContent = locChapter.explanations[stepIdx] || locChapter.explanations[0];
       }
 
       if (this.lastCodeLine !== codeLine) {

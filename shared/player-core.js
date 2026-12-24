@@ -59,10 +59,12 @@
 
     update(frameState) {
       const { chapter, index, stepIdx, codeLine, telemetry, logicState } = frameState;
-
-      const chapterChanged = this.lastChapterId !== chapter.id;
+      const i18n = global.CinemaI18n;
+      const lang = i18n ? i18n.getLang() : 'en';
+      const chapterKey = `${chapter.id}:${lang}`;
+      const chapterChanged = this.lastChapterId !== chapterKey;
       if (chapterChanged) {
-        this.lastChapterId = chapter.id;
+        this.lastChapterId = chapterKey;
         this.lastStepIdx = -1;
         this.lastCodeLine = -1;
         if (this.elBranchTag) this.elBranchTag.textContent = chapter.tag;
@@ -72,7 +74,10 @@
 
       if (this.lastStepIdx !== stepIdx) {
         this.lastStepIdx = stepIdx;
-        if (this.elStepBadge) this.elStepBadge.textContent = `${chapter.stepLabel || 'PRINCIPLE'} ${stepIdx + 1}/${chapter.formulas.length}`;
+        const ui = i18n ? i18n.getUI() : null;
+        const rawLabel = chapter.stepLabel || 'PRINCIPLE';
+        const locLabel = (ui && ui.stepLabels && ui.stepLabels[rawLabel]) || rawLabel;
+        if (this.elStepBadge) this.elStepBadge.textContent = `${locLabel} ${stepIdx + 1}/${chapter.formulas.length}`;
         if (this.elFormula) this.elFormula.textContent = chapter.formulas[stepIdx] || chapter.formulas[0];
         if (this.elExplanation) this.elExplanation.textContent = chapter.explanations[stepIdx] || chapter.explanations[0];
       }
@@ -146,7 +151,9 @@
   class ProceduralCinemaPlayer {
     constructor(config) {
       this.config = config;
-      this.chapters = config.chapters;
+      this.filmId = config.filmId || document.body.dataset.film || (window.location.pathname.split('/').filter(Boolean).slice(-2, -1)[0] || '');
+      this.baseChapters = config.chapters;
+      this.chapters = this._localizeChapters();
       this.totalDuration = this.chapters[this.chapters.length - 1].end;
 
       this.canvas = document.getElementById('main-canvas');
@@ -222,10 +229,57 @@
       this._buildTranscript();
       this._bindEvents();
       this._initDragLogicWindow();
+      this._initI18n();
       this._resizeCanvas();
 
       this._renderFrame();
       this._startLoop();
+    }
+
+    _localizeChapters() {
+      const i18n = global.CinemaI18n;
+      if (!i18n || !this.filmId) return this.baseChapters;
+      return this.baseChapters.map((ch, idx) => i18n.getLocalizedChapter(this.filmId, ch, idx));
+    }
+
+    _initI18n() {
+      const i18n = global.CinemaI18n;
+      if (!i18n) return;
+      i18n.mountLanguageSwitcher('.header-actions');
+      const apply = () => {
+        this.chapters = this._localizeChapters();
+        this.activeChapterIndex = -1;
+        this.lastCaption = '';
+        this._updateChapterLabels();
+        this._buildTranscript();
+        this._applyLocalizedChrome();
+        this._renderFrame();
+      };
+      i18n.onChange(apply);
+      apply();
+    }
+
+    _applyLocalizedChrome() {
+      const i18n = global.CinemaI18n;
+      if (!i18n) return;
+      const isEnded = !this.isPlaying && this.currentTime >= this.totalDuration - 0.1;
+      i18n.applyCommonFilmChrome(this.filmId, this.isFloatingLogic, this.currentTime > 0.2 && !isEnded, isEnded, this.isRecording);
+      const ui = i18n.getUI();
+      this.btnPlayPause.setAttribute('aria-label', this.isPlaying ? ui.pause : ui.play);
+      this.btnPrev.setAttribute('aria-label', ui.prevMovement);
+      this.btnNext.setAttribute('aria-label', ui.nextMovement);
+      this.btnCaptions.setAttribute('aria-label', ui.captions);
+      this.btnFullscreen.setAttribute('aria-label', ui.fullscreen);
+      this.speedSelect.setAttribute('aria-label', ui.speed);
+    }
+
+    _updateChapterLabels() {
+      this.chapters.forEach((ch, idx) => {
+        const btn = this.chapterButtons[idx];
+        if (!btn) return;
+        const nameEl = btn.querySelector('.chapter-btn-name');
+        if (nameEl) nameEl.textContent = ch.shortTitle;
+      });
     }
 
     getChapterAt(time) {
@@ -291,10 +345,11 @@
         h3.textContent = `${ch.num}. ${ch.title}`;
         h3.style.color = ch.accent;
 
+        const ui = global.CinemaI18n ? global.CinemaI18n.getUI() : { jump: 'Jump', keyLawPrefix: 'Core Principle' };
         const jump = document.createElement('button');
         jump.type = 'button';
         jump.className = 'transcript-jump';
-        jump.textContent = `Jump ${formatTime(ch.start)}`;
+        jump.textContent = `${ui.jump} ${formatTime(ch.start)}`;
         jump.addEventListener('click', () => {
           this.seek(ch.start + 0.05);
           this.transcriptDialog.close();
@@ -315,7 +370,7 @@
         formulaP.style.fontFamily = 'var(--font-mono)';
         formulaP.style.fontSize = '0.76rem';
         formulaP.style.color = '#cbd5f5';
-        formulaP.textContent = `Core Principle: ${ch.formulas[0]}`;
+        formulaP.textContent = `${ui.keyLawPrefix}: ${ch.formulas[0]}`;
         item.appendChild(formulaP);
 
         this.transcriptContent.appendChild(item);
@@ -454,7 +509,8 @@
       if (!this.logicVisible && floating) this.setLogicVisible(true);
       this.stage.dataset.layout = floating ? 'floating' : 'docked';
       this.btnDockMode.setAttribute('aria-pressed', String(floating));
-      this.btnDockMode.querySelector('span').textContent = floating ? 'Dock Panel' : 'Float PiP';
+      const ui = global.CinemaI18n ? global.CinemaI18n.getUI() : { dockPanel: 'Dock Panel', floatPip: 'Float PiP' };
+      this.btnDockMode.querySelector('span').textContent = floating ? ui.dockPanel : ui.floatPip;
       if (!floating) {
         this.logicWindow.style.left = '';
         this.logicWindow.style.top = '';
@@ -559,14 +615,15 @@
 
     _syncPlayUI() {
       const isEnded = !this.isPlaying && this.currentTime >= this.totalDuration - 0.1;
+      const ui = global.CinemaI18n ? global.CinemaI18n.getUI() : { play: 'Play', pause: 'Pause', replayFilm: 'Replay the Film', resumeFilm: 'Resume Film', watchFilm: 'Watch the Film' };
       this.iconPlay.hidden = this.isPlaying;
       this.iconPause.hidden = !this.isPlaying;
-      this.btnPlayPause.setAttribute('aria-label', this.isPlaying ? 'Pause' : 'Play');
+      this.btnPlayPause.setAttribute('aria-label', this.isPlaying ? ui.pause : ui.play);
       this.centerOverlay.dataset.playing = String(this.isPlaying);
       this.centerOverlay.dataset.ended = String(isEnded);
       const heroTitle = this.btnHeroPlay.querySelector('.hero-play-title');
       if (heroTitle) {
-        heroTitle.textContent = isEnded ? 'Replay the Film' : (this.currentTime > 0.2 ? 'Resume Film' : 'Watch the Film');
+        heroTitle.textContent = isEnded ? ui.replayFilm : (this.currentTime > 0.2 ? ui.resumeFilm : ui.watchFilm);
       }
     }
 
