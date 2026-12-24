@@ -1,0 +1,13 @@
+@layer theme {
+  :root {
+    --bg-void: #03060f;
+    --bg-canvas: #050a18;
+    --bg-surface: #0b1224;
+    --bg-surface-elevated: #121c36;
+    --bg-glow-1: rgb(56 189 248 / 0.14);
+    --bg-glow-2: rgb(16 185 129 / 0.11);
+    --accent: #38bdf8;
+    --accent-secondary: #34d399;
+    --chapter-cols: 3;
+  }
+}
