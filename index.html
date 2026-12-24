@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>HTML5 Procedural Cinema Anthology — Four Films</title>
+  <style>
+    @layer reset, tokens, base, components;
+
+    @layer tokens {
+      :root {
+        color-scheme: dark;
+        --bg-void: #05070e;
+        --bg-card: #0d1323;
+        --border-subtle: rgb(148 163 214 / 0.18);
+        --border-strong: rgb(148 163 214 / 0.42);
+        --text-primary: #f1f5ff;
+        --text-secondary: #a8b5d6;
+        --text-muted: #7684a8;
+        --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+    }
+
+    @layer reset {
+      html, body { margin: 0; padding: 0; box-sizing: border-box; }
+      header, main, footer, section, article, div, a, p, h1, h2 { box-sizing: border-box; }
+    }
+
+    @layer base {
+      body {
+        min-block-size: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(1100px 550px at 15% -5%, rgb(56 189 248 / 0.12), transparent 60%),
+          radial-gradient(950px 520px at 85% 5%, rgb(251 146 60 / 0.11), transparent 58%),
+          var(--bg-void);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+      }
+
+      a:focus-visible {
+        outline: 2px solid #6ee7f9;
+        outline-offset: 3px;
+      }
+    }
+
+    @layer components {
+      .hero {
+        max-inline-size: 1280px;
+        inline-size: 100%;
+        margin-inline: auto;
+        padding: 2.6rem 1.5rem 1.4rem;
+        text-align: center;
+      }
+
+      .hero-kicker {
+        display: inline-block;
+        padding: 0.24rem 0.78rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: rgb(255 255 255 / 0.04);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #93c5fd;
+      }
+
+      .hero h1 {
+        margin: 0.8rem 0 0.5rem;
+        font-family: var(--font-serif);
+        font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .hero p {
+        margin: 0 auto;
+        max-inline-size: 62ch;
+        color: var(--text-secondary);
+        font-size: 0.98rem;
+      }
+
+      .gallery {
+        flex: 1;
+        max-inline-size: 1280px;
+        inline-size: 100%;
+        margin-inline: auto;
+        padding: 1rem 1.5rem 2.8rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.35rem;
+      }
+
+      @media (max-width: 820px) {
+        .gallery { grid-template-columns: minmax(0, 1fr); }
+      }
+
+      .film-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+        transition: border-color 180ms ease, transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      .film-card:hover {
+        border-color: var(--card-accent, #6ee7f9);
+        box-shadow: 0 24px 60px rgb(0 0 0 / 0.65), 0 0 28px color-mix(in srgb, var(--card-accent) 22%, transparent);
+        @media (prefers-reduced-motion: no-preference) {
+          transform: translateY(-3px);
+        }
+      }
+
+      .poster-wrap {
+        position: relative;
+        inline-size: 100%;
+        aspect-ratio: 16 / 9;
+        background: #060913;
+        overflow: hidden;
+        border-block-end: 1px solid var(--border-subtle);
+      }
+
+      .poster-canvas {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
+      .poster-badge {
+        position: absolute;
+        inset-block-start: 0.8rem;
+        inset-inline-start: 0.85rem;
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+        background: rgb(5 8 18 / 0.78);
+        border: 1px solid color-mix(in srgb, var(--card-accent) 55%, transparent);
+        color: var(--card-accent);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.05em;
+        backdrop-filter: blur(6px);
+      }
+
+      .poster-duration {
+        position: absolute;
+        inset-block-end: 0.75rem;
+        inset-inline-end: 0.85rem;
+        padding: 0.18rem 0.55rem;
+        border-radius: 6px;
+        background: rgb(5 8 18 / 0.82);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: #e2e8f0;
+      }
+
+      .card-body {
+        padding: 1.05rem 1.2rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.42rem;
+        flex: 1;
+      }
+
+      .card-body h2 {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .card-desc {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        flex: 1;
+      }
+
+      .card-meta {
+        margin-block-start: 0.55rem;
+        padding-block-start: 0.65rem;
+        border-block-start: 1px solid rgb(148 163 214 / 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--text-muted);
+      }
+
+      .watch-cta {
+        color: var(--card-accent);
+        font-weight: 600;
+      }
+
+      .hub-footer {
+        text-align: center;
+        padding: 1rem 1.5rem 1.6rem;
+        border-block-start: 1px solid var(--border-subtle);
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <span class="hero-kicker">HTML5 Procedural Cinema Anthology</span>
+    <h1>Four Films on Structure, Reality, Ethics &amp; Life</h1>
+    <p>Each film is rendered live at 60 FPS with pure HTML5 Canvas 2D, procedural Web Audio synthesis, WebM video export, and a synchronized Logic Window revealing the formal architecture beneath every scene.</p>
+  </header>
+
+  <main class="gallery">
+    <a class="film-card" href="math/index.html" style="--card-accent: #6ee7f9;">
+      <div class="poster-wrap">
+        <canvas class="poster-canvas" data-poster="math" aria-hidden="true"></canvas>
+        <span class="poster-badge">I · MATHEMATICS</span>
+        <span class="poster-duration">10 Movements · 02:30</span>
+      </div>
+      <div class="card-body">
+        <h2>The Family of Mathematics</h2>
+        <p class="card-desc">A visual symphony spanning Logic, Primes, Abstract &amp; Linear Algebra, Non-Euclidean Geometry, Calculus, Topology, Probability, Chaos, and Category Theory.</p>
+        <div class="card-meta">
+          <span>Logic Window: Logic Kernel</span>
+          <span class="watch-cta">Watch Film →</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="film-card" href="worldview/index.html" style="--card-accent: #38bdf8;">
+      <div class="poster-wrap">
+        <canvas class="poster-canvas" data-poster="worldview" aria-hidden="true"></canvas>
+        <span class="poster-badge">II · WORLDVIEW</span>
+        <span class="poster-duration">6 Movements · 02:00</span>
+      </div>
+      <div class="card-body">
+        <h2>The Weave of Reality</h2>
+        <p class="card-desc">An interpretation of emergent realism: quantum relation, cosmic complexity peaks, self-organizing life, predictive minds, epistemic humility, and the self-observing cosmos.</p>
+        <div class="card-meta">
+          <span>Logic Window: Ontology Kernel</span>
+          <span class="watch-cta">Watch Film →</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="film-card" href="morality/index.html" style="--card-accent: #fb7185;">
+      <div class="poster-wrap">
+        <canvas class="poster-canvas" data-poster="morality" aria-hidden="true"></canvas>
+        <span class="poster-badge">III · MORAL PHILOSOPHY</span>
+        <span class="poster-duration">6 Movements · 02:00</span>
+      </div>
+      <div class="card-body">
+        <h2>The Geometry of Care</h2>
+        <p class="card-desc">A pluralist moral philosophy uniting the weight of sentience, Rawls's Veil of Ignorance, the triad of Duty–Consequence–Virtue, generous cooperation, truthful agency, and the expanding moral circle.</p>
+        <div class="card-meta">
+          <span>Logic Window: Ethical Engine</span>
+          <span class="watch-cta">Watch Film →</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="film-card" href="life/index.html" style="--card-accent: #fb923c;">
+      <div class="poster-wrap">
+        <canvas class="poster-canvas" data-poster="life" aria-hidden="true"></canvas>
+        <span class="poster-badge">IV · PHILOSOPHY OF LIFE</span>
+        <span class="poster-duration">6 Movements · 02:00</span>
+      </div>
+      <div class="card-body">
+        <h2>The Art of Becoming</h2>
+        <p class="card-desc">A poetic reflection on living well: deep presence in the Now, the beauty of impermanence, Kintsugi resilience, curiosity and flow, solitude in harmony with love, and passing the lantern.</p>
+        <div class="card-meta">
+          <span>Logic Window: Life Compass</span>
+          <span class="watch-cta">Watch Film →</span>
+        </div>
+      </div>
+    </a>
+  </main>
+
+  <footer class="hub-footer">
+    Zero external dependencies · Pure HTML5 Canvas 2D + Web Audio API + MediaRecorder WebM Export
+  </footer>
+
+  <script>
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvases = Array.from(document.querySelectorAll('.poster-canvas'));
+
+      function resizeAll() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvases.forEach((c) => {
+          const r = c.getBoundingClientRect();
+          c.width = Math.max(320, Math.round(r.width * dpr));
+          c.height = Math.max(180, Math.round(r.height * dpr));
+        });
+      }
+      resizeAll();
+      window.addEventListener('resize', resizeAll);
+
+      function drawPosters(ts) {
+        const t = reduced ? 1.5 : ts * 0.001;
+        canvases.forEach((c) => {
+          const ctx = c.getContext('2d');
+          const w = c.width, h = c.height, cx = w * 0.5, cy = h * 0.52, minD = Math.min(w, h);
+          const kind = c.dataset.poster;
+
+          ctx.fillStyle = '#060914';
+          ctx.fillRect(0, 0, w, h);
+
+          if (kind === 'math') {
+            // Golden prime spiral + category mandala
+            for (let i = 0; i < 9; i++) {
+              const a = (i / 9) * Math.PI * 2 + t * 0.25;
+              const x = cx + Math.cos(a) * minD * 0.34, y = cy + Math.sin(a) * minD * 0.30;
+              ctx.strokeStyle = 'rgba(110, 231, 249, 0.28)';
+              ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+              ctx.fillStyle = `hsl(${180 + i * 24}, 90%, 68%)`;
+              ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(cx, cy, minD * 0.14, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#fef9c3'; ctx.font = `600 ${Math.round(minD * 0.13)}px Georgia, serif`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('∑', cx, cy + 2);
+          } else if (kind === 'worldview') {
+            // Nested cosmic strata + wave rings
+            const cols = ['#fde047', '#c084fc', '#34d399', '#fbbf24', '#38bdf8'];
+            cols.forEach((col, i) => {
+              const r = minD * (0.40 - i * 0.072);
+              ctx.strokeStyle = col + 'aa'; ctx.lineWidth = 1.8;
+              ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+              const a = t * (0.4 + i * 0.16) * (i % 2 ? -1 : 1);
+              ctx.fillStyle = col;
+              ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 3.8, 0, Math.PI * 2); ctx.fill();
+            });
+          } else if (kind === 'morality') {
+            // Moral triad + glowing balanced orb
+            const r = minD * 0.34;
+            const pts = [
+              [cx, cy - r * 0.85, '#a78bfa'],
+              [cx - r * 0.9, cy + r * 0.65, '#fb7185'],
+              [cx + r * 0.9, cy + r * 0.65, '#2dd4bf']
+            ];
+            ctx.strokeStyle = 'rgba(248, 250, 252, 0.35)'; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.closePath(); ctx.stroke();
+            const ox = cx + Math.sin(t * 0.9) * minD * 0.08, oy = cy + Math.cos(t * 0.8) * minD * 0.06;
+            pts.forEach(([x, y, col]) => {
+              ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ox, oy); ctx.stroke();
+              ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fill();
+            });
+            ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(ox, oy, 7, 0, Math.PI * 2); ctx.fill();
+          } else if (kind === 'life') {
+            // Serene dawn ripples + glowing rising lanterns
+            for (let i = 0; i < 6; i++) {
+              const ph = (t * 0.25 + i / 6) % 1;
+              ctx.strokeStyle = `rgba(251, 146, 60, ${((1 - ph) * 0.55).toFixed(2)})`;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath(); ctx.ellipse(cx, cy + minD * 0.06, ph * minD * 0.45, ph * minD * 0.26, 0, 0, Math.PI * 2); ctx.stroke();
+            }
+            const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, minD * 0.16);
+            g.addColorStop(0, '#fff7ed'); g.addColorStop(0.45, '#fb923c'); g.addColorStop(1, 'transparent');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, minD * 0.16, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+        if (!reduced) requestAnimationFrame(drawPosters);
+      }
+      requestAnimationFrame(drawPosters);
+    })();
+  </script>
+</body>
+</html>
