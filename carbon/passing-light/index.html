@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="The Passing Light — Five elegies rendered live in WebGL2 with a chamber-orchestral Web Audio score.">
+  <title>The Passing Light | Carbon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage" data-state="cover" data-captions="true" data-scope="false">
+    <canvas id="gl-canvas" role="img" aria-label="The Passing Light real-time atmospheric cinema"></canvas>
+
+    <div class="scope-bar scope-bar--top" aria-hidden="true"></div>
+    <div class="scope-bar scope-bar--bot" aria-hidden="true"></div>
+
+    <header class="top-bar">
+      <div class="top-left">
+        <a id="link-back" class="chip" href="../index.html">← Carbon</a>
+        <span id="act-pill" class="act-pill">I · Dawn Mist &amp; Fallen Blossoms</span>
+      </div>
+      <div class="top-right">
+        <label for="lang" class="visually-hidden">Language</label>
+        <select id="lang" class="lang-select" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="zh" lang="zh-CN">中文</option>
+          <option value="es" lang="es">Español</option>
+          <option value="ja" lang="ja">日本語</option>
+        </select>
+        <button type="button" id="btn-captions" class="chip" aria-pressed="true">Poetic Text</button>
+        <button type="button" id="btn-scope" class="chip" aria-pressed="false">2.39:1 Scope</button>
+        <button type="button" id="btn-dwell" class="chip" aria-pressed="false">Dwell in Frame</button>
+        <button type="button" id="btn-save" class="chip" aria-pressed="false">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span id="save-label">Export video</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="caption-wrap" aria-live="polite" aria-atomic="true">
+      <p id="caption-text"></p>
+    </div>
+
+    <section id="cover" aria-labelledby="cover-title">
+      <div class="cover-card">
+        <p class="cover-kicker" id="cover-by">Carbon · Plate I</p>
+        <h1 id="cover-title">The Passing Light</h1>
+        <p id="cover-sub">Five elegies for things that stay only long enough to be loved.</p>
+        <button type="button" id="btn-enter" class="enter-btn">
+          <span id="enter-label">Enter the Light</span>
+        </button>
+        <p id="cover-facts">3 min 00 s · real-time painterly WebGL2 &amp; chamber synthesis</p>
+      </div>
+    </section>
+
+    <section id="end-card" aria-labelledby="end-line">
+      <div class="end-inner">
+        <p class="end-kicker" id="end-kicker">I – V · D♭ Major</p>
+        <h2 class="end-line" id="end-line">Because it passes, it is precious.</h2>
+        <div class="end-actions">
+          <button type="button" id="btn-replay" class="end-btn">Watch again</button>
+          <button type="button" id="btn-end-dwell" class="end-btn end-btn--primary">Dwell in Frame</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dwell-bar" aria-label="Interactive scene controls">
+      <div class="dwell-pill">
+        <div class="scene-tabs" id="scene-tabs" role="group" aria-label="Choose scene"></div>
+        <div class="dwell-sliders">
+          <div class="dwell-ctrl">
+            <label for="sun-slider" id="sun-label" class="dwell-label">Light</label>
+            <input type="range" id="sun-slider" class="light-range" min="-0.28" max="0.52" step="0.01" value="0.16">
+          </div>
+          <div class="dwell-ctrl">
+            <label for="weather-slider" id="weather-label" class="dwell-label">Breeze</label>
+            <input type="range" id="weather-slider" class="light-range" min="0.05" max="1" step="0.01" value="0.5">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="transport" aria-label="Film playback controls">
+      <div class="transport-pill">
+        <button type="button" id="btn-play" class="t-btn" aria-label="Play">
+          <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L18.5 12z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h3.8v14H6.5zm7.2 0h3.8v14h-3.8z"/></svg>
+        </button>
+
+        <div class="act-dots" id="act-dots" role="group" aria-label="Jump to act"></div>
+
+        <div class="slider-wrap">
+          <label for="seek" class="visually-hidden" id="seek-label">Film timeline</label>
+          <input type="range" id="seek" class="light-range" min="0" max="180" step="0.05" value="0">
+        </div>
+
+        <output id="clock" class="clock" for="seek">0:00<span class="dur-total"> / 3:00</span></output>
+
+        <button type="button" id="btn-mute" class="t-btn" aria-label="Mute sound" aria-pressed="false">
+          <svg class="ic-loud" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.8V5.2L7.5 9.5zm11.4-.4c1.4 1.5 1.4 4.3 0 5.8m2.6-8.4c2.8 2.9 2.8 8.1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.8V5.2L7.5 9.5zm11.5-.2l4.8 5.4m0-5.4l-4.8 5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+
+        <button type="button" id="btn-full" class="t-btn" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5V5h4.5M19 9.5V5h-4.5M5 14.5V19h4.5M19 14.5V19h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <p id="toast" role="status" aria-live="polite"></p>
+    <noscript><p id="toast" class="on">This film requires JavaScript and WebGL 2.</p></noscript>
+  </main>
+
+  <script defer src="js/script.js"></script>
+  <script defer src="js/world.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/player.js"></script>
+</body>
+</html>

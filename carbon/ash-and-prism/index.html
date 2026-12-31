@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Ash & Prism — A real-time WebGL2 audiovisual poem exploring six transformations of carbon.">
+  <title>Ash &amp; Prism | Carbon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage" data-state="cover">
+    <canvas id="gl-canvas" class="cinema-canvas" role="img" aria-label="Ash & Prism procedural carbon cinema"></canvas>
+    <canvas id="hud-canvas" class="cinema-canvas" aria-hidden="true"></canvas>
+
+    <header class="top-bar">
+      <div class="top-left">
+        <a id="link-back" class="chip" href="../index.html">← Carbon</a>
+        <span id="mvt-pill" class="mvt-pill">I · The Resonance in the Dark</span>
+      </div>
+      <div class="top-right">
+        <label for="lang" class="visually-hidden">Language</label>
+        <select id="lang" class="lang-select" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="zh" lang="zh-CN">中文</option>
+          <option value="es" lang="es">Español</option>
+          <option value="ja" lang="ja">日本語</option>
+        </select>
+        <button type="button" id="btn-lens" class="chip" aria-pressed="false">Lattice Lens</button>
+        <button type="button" id="btn-explore" class="chip" aria-pressed="false">Explore Lattice</button>
+        <button type="button" id="btn-save" class="chip" aria-pressed="false">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span id="save-label">Export video</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="caption-wrap" aria-live="polite" aria-atomic="true">
+      <p id="caption-text"></p>
+    </div>
+
+    <section id="cover" aria-labelledby="cover-title">
+      <div class="cover-card">
+        <p class="cover-kicker" id="cover-by">Carbon · Element 6</p>
+        <h1 id="cover-title">Ash &amp; Prism</h1>
+        <p id="cover-sub">Six transformations of a single element — from triple-alpha starlight to dispersive fire and living breath.</p>
+        <button type="button" id="btn-ignite" class="ignite-btn">
+          <span class="ignite-dot" aria-hidden="true"></span>
+          <span id="ignite-label">Ignite</span>
+        </button>
+        <p id="cover-facts">3 min 00 s · real-time WebGL2 &amp; acoustic synthesis</p>
+      </div>
+    </section>
+
+    <section id="end-card" aria-labelledby="end-line">
+      <div class="end-inner">
+        <p class="end-kicker" id="end-kicker">6 · C · 12.011</p>
+        <h2 class="end-line" id="end-line">Same atom. Different angle.</h2>
+        <div class="end-actions">
+          <button type="button" id="btn-replay" class="end-btn">Watch again</button>
+          <button type="button" id="btn-end-explore" class="end-btn end-btn--primary">Explore Lattice</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore-bar" aria-label="Interactive lattice explorer">
+      <div class="explore-pill">
+        <div class="allotrope-tabs" id="allotrope-tabs" role="group" aria-label="Allotrope state"></div>
+        <div class="morph-control">
+          <label for="morph-slider" id="morph-label" class="morph-label">Transform</label>
+          <input type="range" id="morph-slider" class="carbon-range" min="0" max="1" step="0.005" value="0.72">
+          <output id="morph-readout" class="morph-readout" for="morph-slider">72%</output>
+        </div>
+      </div>
+    </section>
+
+    <nav class="transport" aria-label="Film playback controls">
+      <div class="transport-pill">
+        <button type="button" id="btn-play" class="t-btn" aria-label="Play">
+          <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L18.5 12z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h3.8v14H6.5zm7.2 0h3.8v14h-3.8z"/></svg>
+        </button>
+
+        <div class="mvt-dots" id="mvt-dots" role="group" aria-label="Jump to movement"></div>
+
+        <div class="slider-wrap">
+          <label for="seek" class="visually-hidden" id="seek-label">Film timeline</label>
+          <input type="range" id="seek" class="carbon-range" min="0" max="180" step="0.05" value="0">
+        </div>
+
+        <output id="clock" class="clock" for="seek">0:00<span class="dur-total"> / 3:00</span></output>
+
+        <button type="button" id="btn-mute" class="t-btn" aria-label="Mute sound" aria-pressed="false">
+          <svg class="ic-loud" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.8V5.2L7.5 9.5zm11.4-.4c1.4 1.5 1.4 4.3 0 5.8m2.6-8.4c2.8 2.9 2.8 8.1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.8V5.2L7.5 9.5zm11.5-.2l4.8 5.4m0-5.4l-4.8 5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+
+        <button type="button" id="btn-full" class="t-btn" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5V5h4.5M19 9.5V5h-4.5M5 14.5V19h4.5M19 14.5V19h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <p id="toast" role="status" aria-live="polite"></p>
+    <noscript><p id="toast" class="on">This film requires JavaScript and WebGL 2.</p></noscript>
+  </main>
+
+  <script defer src="js/script.js"></script>
+  <script defer src="js/lattice.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/hud.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/player.js"></script>
+</body>
+</html>

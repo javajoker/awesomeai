@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090a0e">
+  <meta name="description" content="Carbon — Element 6. A diptych of real-time HTML5 films: The Passing Light and Ash & Prism.">
+  <title>Carbon | Element 6</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --obsidian: #090a0e;
+      --card: #0f1219;
+      --vellum: #efe9de;
+      --soft: #b6afa4;
+      --muted: #8b8478;
+      --rose: #f2b5a0;
+      --amber: #eab364;
+      --border: rgba(239, 233, 222, 0.16);
+      --border-strong: rgba(239, 233, 222, 0.36);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    :root:lang(zh) {
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Kaiti SC", Georgia, serif;
+    }
+    :root:lang(ja) {
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", "Klee One", "Noto Serif CJK JP", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(1100px 540px at 14% -6%, rgba(242, 181, 160, 0.08), transparent 62%),
+        radial-gradient(960px 500px at 88% 12%, rgba(234, 179, 100, 0.07), transparent 60%),
+        var(--obsidian);
+      color: var(--vellum);
+      font-family: var(--serif);
+      line-height: 1.62;
+      min-block-size: 100dvh;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; }
+
+    :where(a, button, select, summary):focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    header, main, footer {
+      width: min(72rem, 100% - clamp(2rem, 7vw, 5.5rem));
+      margin-inline: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-block: clamp(1.8rem, 4vw, 3.1rem) clamp(1.2rem, 2.5vw, 2rem);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .brand { display: flex; align-items: center; gap: 1rem; }
+    #emblem { width: 2.85rem; height: 2.85rem; flex: none; }
+    #emblem path, #emblem circle {
+      fill: none; stroke: var(--vellum); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    #emblem .emblem-draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      @media (prefers-reduced-motion: no-preference) {
+        stroke-dashoffset: 1;
+        animation: draw-emblem 2s 0.15s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
+      }
+    }
+    #emblem .emblem-core { fill: var(--amber); stroke: none; }
+    @keyframes draw-emblem { to { stroke-dashoffset: 0; } }
+
+    .wordmark-wrap h1 {
+      font-size: clamp(1.65rem, 1.2rem + 1.4vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+    }
+
+    .marginalia {
+      margin-block-start: 0.18rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .motion-btn, .lang-select {
+      min-block-size: 2.35rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--vellum);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .motion-btn:hover, .lang-select:hover { border-color: var(--amber); }
+
+    main { padding-block: clamp(1.8rem, 4vw, 2.8rem) clamp(3rem, 7vw, 5.2rem); }
+
+    .diptych-lead {
+      max-inline-size: 46rem;
+      margin-block-end: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-size: clamp(1.02rem, 0.94rem + 0.35vw, 1.2rem);
+      color: var(--soft);
+    }
+
+    .diptych {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(2.8rem, 5.5vw, 4.2rem);
+    }
+
+    .plate {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .poster-link { display: block; text-decoration: none; }
+
+    .poster-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #090a0e;
+      box-shadow: 0 24px 58px rgba(0, 0, 0, 0.62);
+      transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .poster-link:hover .poster-frame {
+      border-color: var(--plate-accent, var(--amber));
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-2px);
+      }
+    }
+
+    .poster-canvas { display: block; width: 100%; height: 100%; }
+
+    .poster-tag {
+      position: absolute;
+      inset-block-start: 1rem;
+      inset-inline-start: 1rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in oklab, var(--plate-accent, var(--amber)) 50%, transparent);
+      background: rgba(9, 10, 14, 0.78);
+      backdrop-filter: blur(8px);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--plate-accent, var(--amber));
+      pointer-events: none;
+    }
+
+    .plate-meta {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.45rem 2.2rem;
+      align-items: start;
+    }
+
+    .plate-kicker {
+      grid-column: 1;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--plate-accent, var(--amber));
+    }
+
+    .plate-meta h2 {
+      grid-column: 1;
+      font-size: clamp(1.85rem, 1.2rem + 2.3vw, 2.95rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.012em;
+      color: #f8f3ea;
+    }
+
+    :root:lang(zh) .plate-meta h2,
+    :root:lang(ja) .plate-meta h2 {
+      letter-spacing: 0.08em;
+    }
+
+    .plate-about {
+      grid-column: 1;
+      max-inline-size: 46rem;
+      font-size: clamp(1rem, 0.94rem + 0.25vw, 1.12rem);
+      color: var(--soft);
+    }
+
+    .plate-facts {
+      grid-column: 1;
+      margin-block-start: 0.15rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .watch-cta {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      align-self: center;
+      min-block-size: 2.85rem;
+      padding: 0.62rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--plate-accent, var(--amber));
+      background: color-mix(in oklab, var(--plate-accent, var(--amber)) 16%, transparent);
+      color: #fff9ee;
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .watch-cta:hover {
+      background: color-mix(in oklab, var(--plate-accent, var(--amber)) 30%, transparent);
+    }
+
+    .plate-divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Native Disclosures */
+    .disclosures {
+      margin-block-start: clamp(3rem, 6vw, 4.4rem);
+      max-inline-size: 48rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    details {
+      border-block-end: 1px solid var(--border);
+      padding-block: 1.05rem;
+    }
+
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.65ch;
+      cursor: pointer;
+      font-size: 1.12rem;
+      color: var(--vellum);
+      padding-block: 0.25rem;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::before {
+      content: "";
+      inline-size: 0.85em;
+      block-size: 0.85em;
+      flex-shrink: 0;
+      background-color: var(--amber);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: rotate 0.22s ease;
+      }
+    }
+
+    details[open] > summary::before { rotate: 0deg; }
+
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    details:not([open])::details-content { block-size: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      details::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.3s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    .notes-body { padding-block-start: 0.85rem; color: var(--soft); }
+    .notes-body p + p { margin-block-start: 0.9rem; }
+
+    .transcript-group-title {
+      margin-block: 1.25rem 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--vellum);
+    }
+
+    .transcript-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .transcript-item {
+      padding-inline-start: 1rem;
+      border-inline-start: 2px solid var(--border-strong);
+    }
+
+    .transcript-head {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-block-end: 0.24rem;
+    }
+
+    .transcript-cue {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-block-start: 0.25rem;
+    }
+
+    footer {
+      padding-block: 1.6rem 2.4rem;
+      border-block-start: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 720px) {
+      .plate-meta { grid-template-columns: minmax(0, 1fr); }
+      .watch-cta {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: start;
+        margin-block-start: 0.7rem;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .poster-frame, .lang-select, .motion-btn, .watch-cta {
+        border: 1px solid ButtonText;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg id="emblem" role="img" aria-label="Carbon" viewBox="0 0 64 64">
+        <path class="emblem-draw" pathLength="1" d="M32 6 L54 19 L54 45 L32 58 L10 45 L10 19 Z"/>
+        <path class="emblem-draw" pathLength="1" d="M32 6 L32 32 L54 45 M32 32 L10 45"/>
+        <circle class="emblem-core" cx="32" cy="32" r="3.4"/>
+      </svg>
+      <div class="wordmark-wrap">
+        <h1 id="brand-name">Carbon</h1>
+        <p class="marginalia">6 · C · 12.011 · 1s² 2s² 2p²</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button type="button" id="poster-motion" class="motion-btn">Pause previews</button>
+      <label for="lang" class="visually-hidden">Language</label>
+      <select id="lang" class="lang-select" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh" lang="zh-CN">中文</option>
+        <option value="es" lang="es">Español</option>
+        <option value="ja" lang="ja">日本語</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <p class="diptych-lead" id="diptych-lead">A diptych of two real-time films on beauty: one born from light, season, and impermanence; the other from symmetry, pressure, and geometry.</p>
+
+    <div class="diptych">
+      <!-- Plate I: The Passing Light -->
+      <article class="plate" style="--plate-accent: #f2b5a0;">
+        <a class="poster-link" href="passing-light/index.html" aria-label="Open The Passing Light">
+          <div class="poster-frame">
+            <canvas id="poster-light" class="poster-canvas" aria-hidden="true"></canvas>
+            <span class="poster-tag" id="p1-tag">PLATE I · 5 ELEGIES · WEBGL2</span>
+          </div>
+        </a>
+        <div class="plate-meta">
+          <span class="plate-kicker" id="p1-kicker">Human Beauty · Light, Season &amp; Impermanence</span>
+          <h2 id="p1-title">The Passing Light</h2>
+          <p class="plate-about" id="p1-about">Dawn mist over still water, wind sweeping through golden grass, sunshower on jade reeds, lanterns drifting at dusk, and snow settling into a starry mirror — scored for felt piano, solo cello, violin, and chamber strings.</p>
+          <p class="plate-facts" id="p1-facts">3 min 00 s · D♭ Major · Optional 2.39:1 Scope &amp; Interactive Dwell Mode</p>
+          <a class="watch-cta" href="passing-light/index.html" id="p1-cta">Watch The Passing Light →</a>
+        </div>
+      </article>
+
+      <div class="plate-divider" aria-hidden="true"></div>
+
+      <!-- Plate II: Ash & Prism -->
+      <article class="plate" style="--plate-accent: #eab364;">
+        <a class="poster-link" href="ash-and-prism/index.html" aria-label="Open Ash & Prism">
+          <div class="poster-frame">
+            <canvas id="poster-ash" class="poster-canvas" aria-hidden="true"></canvas>
+            <span class="poster-tag" id="p2-tag">PLATE II · 6 MOVEMENTS · WEBGL2</span>
+          </div>
+        </a>
+        <div class="plate-meta">
+          <span class="plate-kicker" id="p2-kicker">Structural Beauty · Symmetry &amp; Invariance</span>
+          <h2 id="p2-title">Ash &amp; Prism</h2>
+          <p class="plate-about" id="p2-about">The blackest soot and the clearest diamond are the exact same atom. Six movements trace how changing only the bond angle transforms triple-alpha starlight into ink, graphene planes, C₆₀ spheres, spectral fire, and living breath.</p>
+          <p class="plate-facts" id="p2-facts">3 min 00 s · 72 BPM (6³ beats) · Lattice Lens &amp; 3D Explorer</p>
+          <a class="watch-cta" href="ash-and-prism/index.html" id="p2-cta">Watch Ash &amp; Prism →</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="disclosures" aria-label="Diptych notes and transcripts">
+      <details>
+        <summary id="notes-summary">Notes on the diptych</summary>
+        <div class="notes-body" id="notes-body"></div>
+      </details>
+
+      <details>
+        <summary id="transcript-summary">Full scripts &amp; musical transcripts</summary>
+        <div id="transcript-body"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footer-left">Zero external dependencies · Pure HTML5, WebGL2 &amp; Web Audio</span>
+    <span id="footer-right">Impermanence &amp; Invariance</span>
+  </footer>
+
+  <!-- Passing Light engine (window.PassingLight) -->
+  <script defer src="passing-light/js/script.js"></script>
+  <script defer src="passing-light/js/world.js"></script>
+  <script defer src="passing-light/js/renderer.js"></script>
+  <!-- Ash & Prism engine (window.Carbon) -->
+  <script defer src="ash-and-prism/js/script.js"></script>
+  <script defer src="ash-and-prism/js/lattice.js"></script>
+  <script defer src="ash-and-prism/js/renderer.js"></script>
+  <script defer src="section.js"></script>
+</body>
+</html>
