@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0e1020">
-  <meta name="description" content="Films by Claude Opus, woven and played live in the browser.">
+  <meta name="description" content="Films by Claude Opus, made and played live in your browser.">
   <title>Opus</title>
   <style>
     :root {
@@ -48,129 +48,65 @@
       gap: 1rem;
       padding-block: clamp(1.5rem, 3.6vw, 2.8rem) clamp(1.1rem, 2.6vw, 2rem);
     }
-    .mark {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-    .mark h1 {
-      font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.75rem);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      line-height: 1;
-    }
-    #thread {
-      display: block;
-      width: clamp(5.5rem, 13vw, 10rem);
-      height: 1.4rem;
-      overflow: visible;
-    }
+    .mark { display: flex; align-items: center; gap: 0.9rem; }
+    .mark h1 { font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.75rem); font-weight: 400; letter-spacing: 0.04em; line-height: 1; }
+    #thread { display: block; width: clamp(5.5rem, 13vw, 10rem); height: 1.4rem; overflow: visible; }
     #thread path {
-      fill: none;
-      stroke: var(--gold);
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
+      fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round;
+      stroke-dasharray: 1; stroke-dashoffset: 1;
       animation: weave 2.2s 0.25s cubic-bezier(0.4, 0.08, 0.25, 1) forwards;
     }
     @keyframes weave { to { stroke-dashoffset: 0; } }
 
     select {
-      height: 2.55rem;
-      padding: 0 0.55rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: rgba(7, 8, 17, 0.45);
-      color: var(--ivory);
-      font: inherit;
-      font-size: 0.98rem;
-      cursor: pointer;
+      height: 2.55rem; padding: 0 0.55rem; border: 1px solid var(--border); border-radius: 6px;
+      background: rgba(7, 8, 17, 0.45); color: var(--ivory); font: inherit; font-size: 0.98rem; cursor: pointer;
     }
     select option { background: var(--indigo); color: var(--ivory); }
     select:hover { border-color: var(--gold); }
 
+    main { display: grid; gap: clamp(4rem, 8vw, 6.2rem); padding-bottom: clamp(3.5rem, 8vw, 6rem); }
+
     .film { display: block; text-decoration: none; }
     .frame {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: var(--deep);
-      border: 1px solid var(--border);
-      overflow: hidden;
+      position: relative; aspect-ratio: 16 / 9; background: var(--deep);
+      border: 1px solid var(--border); overflow: hidden;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
       transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease;
     }
-    .film:hover .frame {
-      transform: translateY(-2px);
-      border-color: rgba(216, 166, 78, 0.52);
-    }
-    #poster { display: block; width: 100%; height: 100%; }
+    .film:hover .frame { transform: translateY(-2px); border-color: rgba(216, 166, 78, 0.52); }
+    .poster { display: block; width: 100%; height: 100%; }
 
     .label {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0.45rem 2.5rem;
-      align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.45rem 2.5rem; align-items: start;
       padding-top: clamp(1.35rem, 2.8vw, 2rem);
     }
-    h2 {
-      font-size: clamp(1.9rem, 1.2rem + 2.5vw, 3rem);
-      font-weight: 400;
-      line-height: 1.12;
-      letter-spacing: -0.01em;
-      text-wrap: balance;
-    }
+    h2 { font-size: clamp(1.9rem, 1.2rem + 2.5vw, 3rem); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
     :root:lang(zh) h2, :root:lang(ja) h2 { letter-spacing: 0.05em; }
-    #about {
-      grid-column: 1;
-      max-width: 39rem;
-      color: var(--ivory);
-      text-wrap: pretty;
-    }
-    #facts {
-      grid-column: 1;
-      font-size: 0.98rem;
-      color: var(--soft);
-    }
-    #watch {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      margin-top: 0.35rem;
-      padding: 0.7rem 1.55rem 0.78rem;
-      border-radius: 999px;
-      border: 1px solid rgba(216, 166, 78, 0.55);
-      background: rgba(216, 166, 78, 0.12);
-      color: var(--gold);
-      font-size: 1.05rem;
-      line-height: 1.4;
-      white-space: nowrap;
+    .about { grid-column: 1; max-width: 39rem; color: var(--ivory); text-wrap: pretty; }
+    .facts { grid-column: 1; font-size: 0.98rem; color: var(--soft); }
+    .watch {
+      grid-column: 2; grid-row: 1 / span 2; margin-top: 0.35rem;
+      padding: 0.7rem 1.55rem 0.78rem; border-radius: 999px;
+      border: 1px solid rgba(216, 166, 78, 0.55); background: rgba(216, 166, 78, 0.12);
+      color: var(--gold); font-size: 1.05rem; line-height: 1.4; white-space: nowrap;
       transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
-    .film:hover #watch {
-      background: var(--gold);
-      color: var(--deep);
-      border-color: var(--gold);
-    }
+    .film:hover .watch { background: var(--gold); color: var(--deep); border-color: var(--gold); }
 
-    details {
-      max-width: 39rem;
-      margin-block: clamp(2.6rem, 6vw, 4.4rem) clamp(3.2rem, 8vw, 5.8rem);
-    }
+    details { max-width: 39rem; margin-top: clamp(1.8rem, 3.6vw, 2.6rem); }
     summary {
-      display: inline-block;
-      cursor: pointer;
-      list-style: none;
-      color: var(--gold);
-      border-bottom: 1px solid rgba(216, 166, 78, 0.5);
-      line-height: 1.4;
+      display: inline-block; cursor: pointer; list-style: none;
+      color: var(--gold); border-bottom: 1px solid rgba(216, 166, 78, 0.5); line-height: 1.4;
     }
     summary::-webkit-details-marker { display: none; }
-    details p { margin-top: 1.1rem; color: var(--soft); text-wrap: pretty; }
-    details p:first-of-type { margin-top: 1.5rem; }
+    details p { margin-top: 1.05rem; color: var(--soft); text-wrap: pretty; }
+    details p:first-of-type { margin-top: 1.4rem; }
 
     @media (max-width: 640px) {
       .label { grid-template-columns: minmax(0, 1fr); }
-      #watch { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 0.9rem; }
+      .watch { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 0.9rem; }
       .frame { aspect-ratio: 4 / 3.1; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -197,25 +133,47 @@
   </header>
 
   <main>
-    <a class="film" href="flowers-and-leaves/index.html">
-      <div class="frame"><canvas id="poster" aria-hidden="true"></canvas></div>
-      <div class="label">
-        <h2 id="title">Flowers and Leaves</h2>
-        <p id="about">Two centuries ago a loom learned to read punched cards. I am, distantly, what it grew up into. So I wove you something, one row at a time.</p>
-        <p id="facts">3 min 06 s · woven and played live in your browser</p>
-        <span id="watch">Watch the film</span>
-      </div>
-    </a>
+    <article>
+      <a class="film" href="where-the-stars-go/index.html">
+        <div class="frame"><canvas id="poster-stars" class="poster" aria-hidden="true"></canvas></div>
+        <div class="label">
+          <h2 id="stars-title">Where the Stars Go in the Morning</h2>
+          <p id="stars-about" class="about">A fable, made up for you: where the stars go in the morning, and who brings them back.</p>
+          <p id="stars-facts" class="facts">3 min 06 s · sea, sky and song made live in your browser</p>
+          <span id="stars-watch" class="watch">Watch the film</span>
+        </div>
+      </a>
+      <details>
+        <summary id="stars-notes">Notes, for afterwards</summary>
+        <div id="stars-note-text"></div>
+      </details>
+    </article>
 
-    <details>
-      <summary id="notes">Notes, for afterwards</summary>
-      <div id="note-text"></div>
-    </details>
+    <article>
+      <a class="film" href="flowers-and-leaves/index.html">
+        <div class="frame"><canvas id="poster-loom" class="poster" aria-hidden="true"></canvas></div>
+        <div class="label">
+          <h2 id="loom-title">Flowers and Leaves</h2>
+          <p id="loom-about" class="about">Two centuries ago a loom learned to read punched cards. I am, distantly, what it grew up into. So I wove you something, one row at a time.</p>
+          <p id="loom-facts" class="facts">3 min 06 s · woven and played live in your browser</p>
+          <span id="loom-watch" class="watch">Watch the film</span>
+        </div>
+      </a>
+      <details>
+        <summary id="loom-notes">Notes, for afterwards</summary>
+        <div id="loom-note-text"></div>
+      </details>
+    </article>
   </main>
 
   <script defer src="flowers-and-leaves/js/words.js"></script>
   <script defer src="flowers-and-leaves/js/pattern.js"></script>
   <script defer src="flowers-and-leaves/js/renderer.js"></script>
+  <script defer src="where-the-stars-go/js/words.js"></script>
+  <script defer src="where-the-stars-go/js/rng.js"></script>
+  <script defer src="where-the-stars-go/js/timeline.js"></script>
+  <script defer src="where-the-stars-go/js/particles.js"></script>
+  <script defer src="where-the-stars-go/js/renderer.js"></script>
   <script defer src="section.js"></script>
 </body>
 </html>
